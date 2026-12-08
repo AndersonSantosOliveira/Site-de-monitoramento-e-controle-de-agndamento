@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria · Lagoa do Coroatá</title>
+  <meta name="description" content="Fotos da Lagoa do Coroatá, em Cachoeira Grande, Maranhão.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/galeria.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>
+        <div>
+          <p class="sobretitulo">Fotos</p>
+          <h1>Galeria</h1>
+          <p class="pagina-cabeca__intro">Escolha um local para filtrar. Clique em uma foto para ver maior.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container conteudo-pagina">
+      <div class="filtros" role="group" aria-label="Filtrar fotos por local" id="filtros"></div>
+      <p class="nota" id="galeria-contagem" role="status"></p>
+      <ul class="galeria" id="galeria"></ul>
+    </div>
+
+    <dialog class="dialogo dialogo--foto" id="ampliada" aria-labelledby="ampliada-legenda">
+      <div class="ampliada__midia" id="ampliada-midia"></div>
+      <div class="ampliada__texto">
+        <p class="galeria__legenda" id="ampliada-legenda"></p>
+        <p class="galeria__credito" id="ampliada-credito"></p>
+        <p class="nota" id="ampliada-posicao"></p>
+      </div>
+      <div class="dialogo__acoes">
+        <button type="button" class="botao botao--contorno" id="ampliada-anterior">Anterior</button>
+        <button type="button" class="botao botao--contorno" id="ampliada-proxima">Próxima</button>
+        <button type="button" class="botao" id="ampliada-fechar">Fechar</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

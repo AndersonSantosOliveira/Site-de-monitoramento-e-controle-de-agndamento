@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar visita · Lagoa do Coroatá</title>
+  <meta name="description" content="Escolha o dia e quantas pessoas vão visitar a Lagoa do Coroatá.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/agendar.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <div>
+          <p class="sobretitulo">Reserva</p>
+          <h1>Agendar visita</h1>
+          <p class="pagina-cabeca__intro">Escolha o dia e quantas pessoas vão. As reservas têm limite de 50 pessoas por dia de visita.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container conteudo-pagina" id="acesso">
+      <p class="carregando" role="status">Verificando seu acesso…</p>
+    </div>
+
+    <div class="container duas-colunas conteudo-pagina" id="area" hidden>
+      <div class="bloco">
+        <p class="link-topo"><a class="link-seta" href="disponibilidade.html">Ver a disponibilidade de outros dias</a></p>
+        <form id="form-agendar" class="formulario" novalidate>
+          <div class="campo">
+            <label for="ag-data">Dia da visita</label>
+            <input id="ag-data" name="data" type="date" required aria-describedby="ag-data-erro">
+            <p class="campo__erro" id="ag-data-erro"></p>
+          </div>
+
+          <div class="campo">
+            <label for="ag-quantidade">Quantas pessoas, contando você</label>
+            <input id="ag-quantidade" name="quantidadePessoas" type="number" min="1" max="50" step="1"
+                   value="1" inputmode="numeric" required aria-describedby="ag-quantidade-dica ag-quantidade-erro">
+            <p class="campo__dica" id="ag-quantidade-dica">De 1 a 50 pessoas.</p>
+            <p class="campo__erro" id="ag-quantidade-erro"></p>
+          </div>
+
+          <div class="cartao" id="ag-disponibilidade" role="status" aria-live="polite">
+            <p class="nota">Escolha o dia e a quantidade de pessoas para ver as vagas.</p>
+          </div>
+
+          <div class="area-mensagem" id="ag-mensagem" hidden></div>
+
+          <div class="formulario__acoes">
+            <button type="submit" class="botao" id="ag-botao">Confirmar reserva</button>
+          </div>
+        </form>
+
+        <section id="ag-confirmacao" aria-labelledby="conf-titulo" hidden>
+          <div class="titulo-icone">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 10"/></svg></span>
+            <h2 id="conf-titulo" tabindex="-1">Reserva confirmada</h2>
+          </div>
+          <div class="cartao">
+            <dl class="detalhes">
+              <dt>Código</dt>
+              <dd class="codigo codigo--grande" id="conf-codigo"></dd>
+              <dt>Data</dt>
+              <dd id="conf-data"></dd>
+              <dt>Pessoas</dt>
+              <dd id="conf-quantidade"></dd>
+              <dt>Status</dt>
+              <dd id="conf-status"></dd>
+            </dl>
+            <p>Enviamos para o seu e-mail o QR code desta reserva. Se não encontrar, confira a caixa de spam.</p>
+            <p>No dia marcado, informe o código da reserva à equipe.</p>
+            <p data-info="valor"></p>
+          </div>
+          <p class="acoes espaco-acima">
+            <a class="botao" href="minha-area.html">Ver em Minha área</a>
+            <button type="button" class="botao-link" id="conf-nova">Fazer outra reserva</button>
+          </p>
+        </section>
+      </div>
+
+      <aside class="bloco lateral" aria-labelledby="ag-lateral-titulo">
+        <div class="titulo-icone">
+          <span class="icone icone--ocre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg></span>
+          <h2 id="ag-lateral-titulo">Bom saber</h2>
+        </div>
+        <ol class="lista-numerada">
+          <li>O QR code e o código da reserva chegam por e-mail.</li>
+          <li>Você pode cancelar até a véspera, na Minha área.</li>
+          <li>O check-in é feito pela equipe no dia da reserva.</li>
+          <li data-info="horario"></li>
+          <li data-info="valor"></li>
+        </ol>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
