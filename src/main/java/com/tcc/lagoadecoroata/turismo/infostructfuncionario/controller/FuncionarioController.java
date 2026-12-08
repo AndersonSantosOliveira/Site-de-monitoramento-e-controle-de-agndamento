@@ -3,7 +3,7 @@ package com.tcc.lagoadecoroata.turismo.infostructfuncionario.controller;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.dto.FuncionarioAtualizarRequestDto;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.dto.FuncionarioRequestDto;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.dto.FuncionarioResponseDto;
-import com.tcc.lagoadecoroata.turismo.infostructfuncionario.entity.Fucionario;
+import com.tcc.lagoadecoroata.turismo.infostructfuncionario.entity.Funcionario;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.service.FuncionarioService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -49,7 +49,7 @@ public class FuncionarioController {
 
     @GetMapping("/{id}")
     public ResponseEntity<FuncionarioResponseDto> buscarFuncionarioId(@PathVariable Long id) {
-        Fucionario funcionario = funcionarioService.buscarFunciarioPorId(id);
+        Funcionario funcionario = funcionarioService.buscarFunciarioPorId(id);
         var informacoesFuncionario = new FuncionarioResponseDto(funcionario);
         return ResponseEntity.ok(informacoesFuncionario);
     }

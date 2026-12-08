@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record FuncionarioRequestDto(
-
         @NotBlank(message = "O nome é obrigatório.")
         String nome,
 
@@ -22,6 +21,5 @@ public record FuncionarioRequestDto(
                 message = "A senha deve conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial."
         )
         String senha
-
 ) {
 }

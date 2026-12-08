@@ -1,9 +1,12 @@
 package com.tcc.lagoadecoroata.turismo.infostructfuncionario.service;
-
+import com.tcc.lagoadecoroata.turismo.detailsecurity.model.Usuario;
+import com.tcc.lagoadecoroata.turismo.detailsecurity.repository.UsuarioRepository;
+import com.tcc.lagoadecoroata.turismo.detailsecurity.service.RegistrarUsuarioService;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.dto.FuncionarioAtualizarRequestDto;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.dto.FuncionarioRequestDto;
-import com.tcc.lagoadecoroata.turismo.infostructfuncionario.entity.Fucionario;
+import com.tcc.lagoadecoroata.turismo.infostructfuncionario.entity.Funcionario;
 import com.tcc.lagoadecoroata.turismo.infostructfuncionario.repository.FuncionarioRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,70 +17,66 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class FuncionarioService {
     private final FuncionarioRepository funcionarioRepository;
+    private final RegistrarUsuarioService registrarUsuarioService;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
 
-    public FuncionarioService(FuncionarioRepository repository) {
+    public FuncionarioService(FuncionarioRepository repository, RegistrarUsuarioService registrarUsuarioService, UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.funcionarioRepository = repository;
+        this.registrarUsuarioService = registrarUsuarioService;
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     //criando metodo de salvar funcionario
     @Transactional
-    public Fucionario salvarCadastroFuncionario(FuncionarioRequestDto funcionarioRequestDto) {
-        if (funcionarioRepository.existsByEmail(funcionarioRequestDto.email())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "E-mail já cadastrado.");
-        }
-
-        Fucionario funcionario = new Fucionario();
-        funcionario.setNome(funcionarioRequestDto.nome());
-        funcionario.setEmail(funcionarioRequestDto.email());
-        funcionario.setSenha(funcionarioRequestDto.senha());
-
-        return funcionarioRepository.save(funcionario);
+    public Funcionario salvarCadastroFuncionario(FuncionarioRequestDto funcionarioRequestDto) {
+        return registrarUsuarioService.registrarFuncionario(funcionarioRequestDto);
     }
 
     //criando o metodo de atualização
     @Transactional
-    public Fucionario atualizarInformacoesFucionario(FuncionarioAtualizarRequestDto dto, Long id) {
+    public Funcionario atualizarInformacoesFucionario(
+            FuncionarioAtualizarRequestDto dto, Long id) {
 
-        Fucionario funcionario = funcionarioRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "Funcionário não encontrado."));
+        Funcionario funcionario = funcionarioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Funcionário não encontrado."));
 
         if (dto.nome() != null) {
             funcionario.setNome(dto.nome());
         }
 
         if (dto.email() != null
-                && funcionarioRepository.existsByEmail(dto.email())
-                && !funcionario.getEmail().equals(dto.email())) {
+                && !dto.email().equals(funcionario.getEmail())) {
 
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "E-mail já cadastrado.");
-        }
+            if (funcionarioRepository.existsByEmail(dto.email())
+                    || usuarioRepository.existsByLogin(dto.email())) {
 
-        if (dto.email() != null) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "E-mail já cadastrado.");
+            }
+
             funcionario.setEmail(dto.email());
+            funcionario.getUsuario().setLogin(dto.email());
         }
-
-        if (dto.senha() != null) {
-            funcionario.setSenha(dto.senha());
+        if (dto.senha() != null && !dto.senha().isBlank()) {
+            funcionario.getUsuario().setSenha(passwordEncoder.encode(dto.senha()));
         }
 
         return funcionarioRepository.save(funcionario);
     }
 
     //listagem de funcionarios
-    public Page<Fucionario> listarFuncionario(Pageable pageable) {
+    public Page<Funcionario> listarFuncionario(Pageable pageable) {
         return funcionarioRepository.findAll(pageable);
     }
 
     //buscar funcionario especifico via id
-    public Fucionario buscarFunciarioPorId(Long id) {
+    public Funcionario buscarFunciarioPorId(Long id) {
         return funcionarioRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -87,13 +86,14 @@ public class FuncionarioService {
     //exclusão de funcionario via id
     @Transactional
     public void deletarFuncionario(Long id) {
-        if (!funcionarioRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Funcioário não encontrado");
-        }
-        funcionarioRepository.deleteById(id);
+        Funcionario funcionario = funcionarioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Funcionário não encontrado."));
+        Usuario usuario = funcionario.getUsuario();
+
+        funcionarioRepository.delete(funcionario);
+        usuarioRepository.delete(usuario);
     }
 
 
 }
-
-
