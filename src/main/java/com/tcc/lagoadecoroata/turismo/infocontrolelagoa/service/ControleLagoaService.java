@@ -3,6 +3,7 @@ package com.tcc.lagoadecoroata.turismo.infocontrolelagoa.service;
 import com.tcc.lagoadecoroata.turismo.infocontrolelagoa.entity.ControleLagoa;
 import com.tcc.lagoadecoroata.turismo.infocontrolelagoa.repository.ControleLagoaRepository;
 import com.tcc.lagoadecoroata.turismo.infocontrolelagoa.service.controleimpl.ControleLagoaServiceImpl;
+import com.tcc.lagoadecoroata.turismo.infra.BloqueioPorData;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,11 +14,14 @@ import java.util.Optional;
 @Service
 public class ControleLagoaService implements ControleLagoaServiceImpl {
     private final ControleLagoaRepository controleLagoaRepository;
+    private final BloqueioPorData bloqueioPorData;
 
     private static final int CAPACIDADE_MAXIMA = 50;
 
-    public ControleLagoaService(ControleLagoaRepository controleLagoaRepository) {
+    public ControleLagoaService(ControleLagoaRepository controleLagoaRepository,
+                                BloqueioPorData bloqueioPorData) {
         this.controleLagoaRepository = controleLagoaRepository;
+        this.bloqueioPorData = bloqueioPorData;
     }
 
     @Transactional
@@ -29,6 +33,7 @@ public class ControleLagoaService implements ControleLagoaServiceImpl {
                     "Quantidade de pessoas inválida."
             );
         }
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
         ControleLagoa controleLagoa;
 
         Optional<ControleLagoa> controle =
@@ -61,6 +66,7 @@ public class ControleLagoaService implements ControleLagoaServiceImpl {
                     "Quantidade de pessoas inválida."
             );
         }
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
 
         Optional<ControleLagoa> controle =
                 controleLagoaRepository.findByData(LocalDate.now());
@@ -94,18 +100,18 @@ public class ControleLagoaService implements ControleLagoaServiceImpl {
 
     @Override
     public Integer consultarOcupacaoAtual() {
-      return controleLagoaRepository.
-              findByData(LocalDate.now()).map(ControleLagoa::getOcupacaoAtual).orElse(0);
+        return controleLagoaRepository.
+                findByData(LocalDate.now()).map(ControleLagoa::getOcupacaoAtual).orElse(0);
     }
 
     @Override
     public Integer consultarVagasRestantes() {
-       Optional<ControleLagoa> controleLagoa = controleLagoaRepository.findByData(LocalDate.now());
-       if (controleLagoa.isEmpty()){
-           return CAPACIDADE_MAXIMA;
-       }
-       ControleLagoa controle = controleLagoa.get();
-      return CAPACIDADE_MAXIMA - controle.getOcupacaoAtual();
+        Optional<ControleLagoa> controleLagoa = controleLagoaRepository.findByData(LocalDate.now());
+        if (controleLagoa.isEmpty()){
+            return CAPACIDADE_MAXIMA;
+        }
+        ControleLagoa controle = controleLagoa.get();
+        return CAPACIDADE_MAXIMA - controle.getOcupacaoAtual();
     }
 
     @Override

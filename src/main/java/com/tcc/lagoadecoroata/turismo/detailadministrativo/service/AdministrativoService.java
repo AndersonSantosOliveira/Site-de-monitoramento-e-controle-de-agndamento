@@ -10,6 +10,7 @@ import com.tcc.lagoadecoroata.turismo.infostructagendamento.dtos.AgendamentoResp
 import com.tcc.lagoadecoroata.turismo.infostructagendamento.entity.Agendamento;
 import com.tcc.lagoadecoroata.turismo.infostructagendamento.entity.StatusAgendamento;
 import com.tcc.lagoadecoroata.turismo.infostructagendamento.repository.AgendamentoRepository;
+import com.tcc.lagoadecoroata.turismo.infra.BloqueioPorData;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -20,20 +21,26 @@ import java.util.UUID;
 @Service
 public class AdministrativoService implements AdiministrativoServiceImpl {
 
+
     private final AgendamentoRepository agendamentoRepository;
     private final ControleLagoaService controleLagoaService;
     private final RegistroLocalRepository registroLocal;
+    private final BloqueioPorData bloqueioPorData;
 
     public AdministrativoService(RegistroLocalRepository registroLocal, AgendamentoRepository
-            agendamentoRepository, ControleLagoaService controleLagoaService) {
+                                         agendamentoRepository, ControleLagoaService controleLagoaService,
+                                 BloqueioPorData bloqueioPorData) {
         this.registroLocal = registroLocal;
         this.agendamentoRepository = agendamentoRepository;
         this.controleLagoaService = controleLagoaService;
+        this.bloqueioPorData = bloqueioPorData;
     }
 
     @Transactional
     @Override
     public void realizarCheckIn(String codigoReserva) {
+        // Trava antes de ler o status: impede que o mesmo código seja processado duas vezes ao mesmo tempo.
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
         var agendamento = agendamentoRepository.findByCodigoReserva(codigoReserva).orElseThrow(
                 () -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -57,6 +64,8 @@ public class AdministrativoService implements AdiministrativoServiceImpl {
     @Transactional
     @Override
     public void realizarCheckOut(String codigoReserva) {
+        // Trava antes de ler o status: impede que o mesmo código seja processado duas vezes ao mesmo tempo.
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
         var agendamento = agendamentoRepository.findByCodigoReserva(codigoReserva)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "Agendamento não encontrado."));
@@ -94,6 +103,8 @@ public class AdministrativoService implements AdiministrativoServiceImpl {
     @Transactional
     @Override
     public RegistroLocal registrarEntradaLocal(RegistroLocalRequestDto registroDto) {
+        // Trava antes de ler o status: impede que o mesmo código seja processado duas vezes ao mesmo tempo.
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
         RegistroLocal registro = new RegistroLocal();
         registro.setNomeResponsavel(registroDto.nomeResponsavel());
         registro.setQuantidadePessoas(registroDto.quantidadePessoas());
@@ -101,7 +112,7 @@ public class AdministrativoService implements AdiministrativoServiceImpl {
         registro.setData(LocalDate.now());
         registro.setStatus(StatusAndRegistro.ATIVO);
         controleLagoaService.registrarCheckIn(registro.getQuantidadePessoas());
-       return registroLocal.save(registro);
+        return registroLocal.save(registro);
     }
 
     private String gerarCodigo() {
@@ -115,6 +126,8 @@ public class AdministrativoService implements AdiministrativoServiceImpl {
     @Transactional
     @Override
     public void realizarSaidaLocal(String codigo) {
+        // Trava antes de ler o status: impede que o mesmo código seja processado duas vezes ao mesmo tempo.
+        bloqueioPorData.bloquear(BloqueioPorData.OCUPACAO, LocalDate.now());
         RegistroLocal registro = registroLocal.findByCodigoRegistro(codigo).
                 orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "Registro local não encontrado."));
