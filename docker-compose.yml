@@ -1,0 +1,58 @@
+name: turismo
+
+services:
+  db:
+    image: postgres:18
+    container_name: turismo-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: turismo
+      POSTGRES_USER: turismo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      TZ: America/Fortaleza
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turismo -d turismo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./turismo
+    container_name: turismo-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/turismo
+      DB_USER: turismo
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
+      MAIL_USERNAME: ${MAIL_USERNAME:-lagoacoroata@gmail.com}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
+      SHOW_SQL: "false"
+      MAIL_DEBUG: "false"
+      TZ: America/Fortaleza
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=America/Fortaleza -XX:MaxRAMPercentage=75"
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend-tcc
+    container_name: turismo-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
