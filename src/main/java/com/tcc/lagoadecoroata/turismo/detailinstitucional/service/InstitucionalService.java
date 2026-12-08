@@ -8,59 +8,59 @@ public class InstitucionalService {
     public SobreLagoaResponseDto sobreLagoa() {
         return new SobreLagoaResponseDto(
                 "Sobre a Lagoa do Coroatá",
-                "A Lagoa do Coroatá é um espaço natural que possui importância turística e ambiental " +
-                        "para a região, atraindo visitantes interessados em conhecer e aproveitar suas " +
-                        "características naturais. Ao longo de sua trajetória, a lagoa passou por diferentes " +
-                        "momentos, incluindo um período de degradação que ameaçou suas condições naturais " +
-                        "e mobilizou ações voltadas à sua recuperação e preservação. " +
-                        "A recuperação do espaço contribuiu para que a lagoa voltasse a ser reconhecida como " +
-                        "um local de visitação, mantendo sua relevância para a região. Com o crescimento do " +
-                        "interesse turístico, principalmente em períodos de maior movimento, tornou-se cada " +
-                        "vez mais importante conciliar a visitação com os cuidados necessários para preservar " +
-                        "o ambiente. " +
-                        "Atualmente, a Lagoa do Coroatá representa um espaço de lazer, turismo e contato com " +
-                        "a natureza, cuja conservação depende também da conscientização de quem a visita. " +
-                        "Conhecer sua trajetória e compreender a importância de preservar suas características " +
-                        "naturais contribui para que a experiência turística aconteça de forma responsável e " +
-                        "sustentável."
+                "A Lagoa do Coroatá fica em Cachoeira Grande, no Maranhão. É uma lagoa de águas claras " +
+                        "e esverdeadas, cercada por mata e palmeiras, que recebe visitantes interessados em " +
+                        "nadar, descansar e passar o dia em contato com a natureza.\n\n" +
+                        "O lugar nem sempre esteve como está hoje. A lagoa passou por um período de degradação " +
+                        "que ameaçou suas condições naturais, e isso levou a ações de recuperação e preservação. " +
+                        "Foi esse trabalho que permitiu que ela voltasse a ser um local de visitação.\n\n" +
+                        "Com o aumento do número de visitantes, principalmente nos períodos de maior movimento, " +
+                        "ficou claro que era preciso organizar a visitação para que o ambiente não fosse " +
+                        "prejudicado. O espaço é cuidado por moradores da própria comunidade, e a conservação " +
+                        "depende também de quem visita. Este site foi criado para isso: organizar as visitas " +
+                        "por agendamento e manter o número de pessoas dentro do limite de 50 por dia."
         );
     }
 
     public OrientacoesVisitantesResponseDto orientacoes() {
         return new OrientacoesVisitantesResponseDto(
                 "Orientações aos visitantes",
-                "Durante a visita, recomenda-se respeitar as orientações da comunidade gestora, " +
-                        "preservar o ambiente natural, evitar o descarte inadequado de resíduos e contribuir " +
-                        "para a conservação do espaço."
+                "Quem cuida da lagoa são moradores da própria comunidade, e as orientações que a equipe " +
+                        "passar na entrada valem durante toda a visita.\n\n" +
+                        "Não deixe lixo na água, nas margens nem na mata, e evite danificar a vegetação " +
+                        "ao redor da lagoa. O que a gente deixa ali fica ali, e a conservação do lugar " +
+                        "depende de cada visitante."
         );
     }
 
     public AvisosResponseDto avisos() {
         return new AvisosResponseDto(
                 "Aviso aos visitantes",
-                "As condições de visitação podem sofrer alterações conforme a capacidade de atendimento " +
-                        "e as condições de funcionamento da Lagoa. Consulte as informações disponíveis na " +
-                        "plataforma antes de realizar sua visita."
+                "A lagoa recebe até 50 pessoas por data com reserva. Quando as vagas de um dia acabam, " +
+                        "não é possível reservar essa data pelo site, então vale conferir a disponibilidade " +
+                        "antes de combinar a viagem.\n\n" +
+                        "Quem não reservou pode chegar e fazer o registro na entrada com a equipe, desde que " +
+                        "haja vagas naquele momento."
         );
     }
 
     public InformacoesResponseDto informacoes() {
         return new InformacoesResponseDto(
                 "Informações para visitação",
-                "A visitação à Lagoa do Coroatá está sujeita às condições de funcionamento do local " +
-                        "e à capacidade disponível para o período. Recomenda-se que o visitante consulte " +
-                        "previamente as informações disponibilizadas pela plataforma antes de se deslocar " +
-                        "até a Lagoa."
+                "O caminho mais seguro para visitar é reservar pelo site: escolha a data, informe quantas " +
+                        "pessoas vão e guarde o código e o QR code que chegam por e-mail.\n\n" +
+                        "No dia da visita, apresente o código à equipe na entrada. O pagamento é feito no local. " +
+                        "Horário e valor estão nas perguntas frequentes da página inicial. Se não puder ir, " +
+                        "cancele a reserva na sua área até a véspera, para que a vaga fique livre para outra pessoa."
         );
     }
+
     public InstitucionalResponseDto consultarInstitucional() {
         return new InstitucionalResponseDto(
                 sobreLagoa(),
                 orientacoes(),
                 avisos(),
                 informacoes()
-
         );
     }
-
 }
