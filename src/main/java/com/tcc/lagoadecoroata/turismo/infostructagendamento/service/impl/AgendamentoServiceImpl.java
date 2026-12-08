@@ -26,4 +26,7 @@ public interface AgendamentoServiceImpl {
 
     String gerarCodigoReserva();
 
+    Page<AgendamentoResponseDto> listarMeusAgendamentos(
+            Long visitanteId, Pageable pageable);
+
 }

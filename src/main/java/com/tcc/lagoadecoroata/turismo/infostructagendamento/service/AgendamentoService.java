@@ -14,6 +14,7 @@ import com.tcc.lagoadecoroata.turismo.infostructagendamento.repository.Agendamen
 import com.tcc.lagoadecoroata.turismo.infostructagendamento.service.impl.AgendamentoServiceImpl;
 import com.tcc.lagoadecoroata.turismo.infostructturista.entity.Visitante;
 import com.tcc.lagoadecoroata.turismo.infostructturista.reppository.VisitanteRepository;
+import com.tcc.lagoadecoroata.turismo.infra.BloqueioPorData;
 import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
@@ -31,17 +32,18 @@ import java.util.UUID;
 public class AgendamentoService implements AgendamentoServiceImpl {
     private final AgendamentoRepository agendamentoRepository;
     private final VisitanteRepository visitanteRepository;
-    private final ControleLagoaService controleLagoaService;
     private final QrCodeService qrCodeService;
     private final EmailService emailService;
+    private final BloqueioPorData bloqueioPorData;
 
     public AgendamentoService(AgendamentoRepository agendamento, VisitanteRepository visitante,
-                              ControleLagoaService controleLagoaService, QrCodeService qrCodeService, EmailService emailService) {
+                              QrCodeService qrCodeService, EmailService emailService,
+                              BloqueioPorData bloqueioPorData) {
         this.agendamentoRepository = agendamento;
         this.visitanteRepository = visitante;
-        this.controleLagoaService = controleLagoaService;
         this.qrCodeService = qrCodeService;
         this.emailService = emailService;
+        this.bloqueioPorData = bloqueioPorData;
     }
 
     private static final int CAPACIDADE_MAXIMA = 50;
@@ -50,11 +52,16 @@ public class AgendamentoService implements AgendamentoServiceImpl {
     @Transactional
     public Agendamento criarAgendamento(AgendamentoRequestDto dto) {
 
+        // Serializa os agendamentos da mesma data: a verificação de vagas e o save
+        // passam a acontecer um de cada vez, até o commit desta transação.
+        bloqueioPorData.bloquear(BloqueioPorData.AGENDAMENTO, dto.data());
+
         Visitante visitante = visitanteRepository.findById(dto.visitanteId()).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "Visitante não encontrado."));
 
-        if (agendamentoRepository.existsByVisitanteIdAndData(dto.visitanteId(), dto.data())) {
+        if (agendamentoRepository.existsByVisitanteIdAndDataAndStatusNot(
+                dto.visitanteId(), dto.data(), StatusAgendamento.CANCELADO)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "O visitante já possui um agendamento para esta data.");
@@ -125,6 +132,20 @@ public class AgendamentoService implements AgendamentoServiceImpl {
             );
         }
 
+        if (agendamento.getStatus() == StatusAgendamento.CHECK_IN) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Não é possível cancelar um agendamento com check-in realizado."
+            );
+        }
+
+        if (!agendamento.getData().isAfter(LocalDate.now())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "O cancelamento só é permitido até o dia anterior à visita."
+            );
+        }
+
         agendamento.setStatus(StatusAgendamento.CANCELADO);
 
         agendamentoRepository.save(agendamento);
@@ -138,6 +159,15 @@ public class AgendamentoService implements AgendamentoServiceImpl {
     public Page<AgendamentoResponseDto> listarAgendamentos(Pageable pageable) {
         return agendamentoRepository.findAllComVisitante
                 (pageable).map(AgendamentoResponseDto::new);
+    }
+
+    @Override
+    @Transactional(Transactional.TxType.SUPPORTS)
+    public Page<AgendamentoResponseDto> listarMeusAgendamentos(
+            Long visitanteId, Pageable pageable) {
+
+        return agendamentoRepository.findAllPorVisitanteId(visitanteId, pageable)
+                .map(AgendamentoResponseDto::new);
     }
 
     @Override
@@ -167,7 +197,7 @@ public class AgendamentoService implements AgendamentoServiceImpl {
     public String gerarCodigoReserva() {
         String codigo;
         do {
-            codigo = UUID.randomUUID().toString().substring(0, 14).toUpperCase();
+            codigo = UUID.randomUUID().toString().substring(0, 18).toUpperCase();
         } while (agendamentoRepository.existsByCodigoReserva(codigo));
         return codigo;
     }

@@ -1,6 +1,7 @@
 package com.tcc.lagoadecoroata.turismo.infostructagendamento.repository;
 
 import com.tcc.lagoadecoroata.turismo.infostructagendamento.entity.Agendamento;
+import com.tcc.lagoadecoroata.turismo.infostructagendamento.entity.StatusAgendamento;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -26,6 +27,11 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
 
     boolean existsByCodigoReserva(String codigoReserva);
 
+    boolean existsByVisitanteId(Long visitanteId);
+
+    boolean existsByVisitanteIdAndDataAndStatusNot(
+            Long visitanteId, LocalDate data, StatusAgendamento status);
+
     @Query("""
                 SELECT COALESCE(SUM(a.quantidadePessoas), 0)
                 FROM Agendamento a
@@ -41,6 +47,22 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
             WHERE a.data = :data
             """)
     List<Agendamento> findByData(LocalDate data);
+
+    @Query(
+            value = """
+                SELECT a
+                FROM Agendamento a
+                JOIN FETCH a.visitante v
+                WHERE v.id = :visitanteId
+                """,
+            countQuery = """
+                SELECT COUNT(a)
+                FROM Agendamento a
+                WHERE a.visitante.id = :visitanteId
+                """
+    )
+    Page<Agendamento> findAllPorVisitanteId(
+            @Param("visitanteId") Long visitanteId, Pageable pageable);
 
 
     @Query("SELECT COALESCE(SUM(a.quantidadePessoas), 0) FROM Agendamento a " +
@@ -68,5 +90,6 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
                 WHERE a.codigoReserva = :codigo
             """)
     Optional<Agendamento> findByCodigoReserva(@Param("codigo") String codigo);
+
 
 }
