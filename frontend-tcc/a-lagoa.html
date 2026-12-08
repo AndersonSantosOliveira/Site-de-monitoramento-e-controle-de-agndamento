@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Lagoa · Lagoa do Coroatá</title>
+  <meta name="description" content="Sobre a Lagoa do Coroatá, em Cachoeira Grande, Maranhão: orientações, avisos e informações para a visita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/a-lagoa.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><path d="M3 8c1.5 0 1.5-1.5 3-1.5S7.5 8 9 8s1.5-1.5 3-1.5S13.5 8 15 8s1.5-1.5 3-1.5S19.5 8 21 8"/><path d="M3 13c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5"/><path d="M3 18c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5"/></svg></span>
+        <div>
+          <p class="sobretitulo">Cachoeira Grande · Maranhão</p>
+          <h1>A Lagoa do Coroatá</h1>
+          <p class="pagina-cabeca__intro">Tudo o que você precisa saber antes de visitar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo da visita (textos em INFO, js/config.js) -->
+    <section class="faixa-secao faixa-secao--creme faixa-secao--colada" aria-labelledby="titulo-rapidas">
+      <div class="container">
+        <h2 class="rotulo-secao" id="titulo-rapidas">Resumo da visita</h2>
+        <ul class="rapidas">
+          <li class="bloco rapida">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h3 class="rapida__rotulo">Horário</h3>
+              <p class="rapida__valor" data-info="horarioCurto"></p>
+            </div>
+          </li>
+          <li class="bloco rapida">
+            <span class="icone icone--ocre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c-.4-1-1.6-1.7-3-1.7-1.7 0-3 .9-3 2.1 0 1.3 1.3 1.8 3 2.2s3 .9 3 2.2c0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.7-3-1.7"/></svg></span>
+            <div>
+              <h3 class="rapida__rotulo">Valor</h3>
+              <p class="rapida__valor" data-info="valorCurto"></p>
+            </div>
+          </li>
+          <li class="bloco rapida">
+            <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.1c2.6.3 4.3 2.5 4.3 5.4"/></svg></span>
+            <div>
+              <h3 class="rapida__rotulo">Limite</h3>
+              <p class="rapida__valor" data-info="limiteCurto"></p>
+            </div>
+          </li>
+          <li class="bloco rapida">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/></svg></span>
+            <div>
+              <h3 class="rapida__rotulo">Pagamento</h3>
+              <p class="rapida__valor" data-info="pagamentoCurto"></p>
+            </div>
+          </li>
+        </ul>
+        <div class="area-mensagem" id="lagoa-mensagem" hidden></div>
+      </div>
+    </section>
+
+    <!-- Sobre a lagoa: texto do servidor + fotos -->
+    <section class="faixa-secao faixa-secao--branca" aria-labelledby="sec-sobre">
+      <div class="container lagoa-sobre">
+        <div>
+          <div class="titulo-icone">
+            <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 8c1.5 0 1.5-1.5 3-1.5S7.5 8 9 8s1.5-1.5 3-1.5S13.5 8 15 8s1.5-1.5 3-1.5S19.5 8 21 8"/><path d="M3 13c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5"/><path d="M3 18c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5"/></svg></span>
+            <h2 id="sec-sobre">Sobre a lagoa</h2>
+          </div>
+          <div class="texto-leitura" id="bloco-sobre" aria-busy="true">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+        </div>
+        <div class="foto-par">
+          <figure>
+            <img src="assets/img/lagoa-02.jpg"
+                 alt="Margem da lagoa com um deck de madeira e a mata ao fundo"
+                 width="960" height="1280" loading="lazy" decoding="async">
+            <figcaption>Margem da lagoa com deck de madeira · <span data-info="creditoFotos"></span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/lagoa-03.jpg"
+                 alt="Deck de madeira e pergolado sobre a água da lagoa, com palmeiras refletidas"
+                 width="960" height="1280" loading="lazy" decoding="async">
+            <figcaption>Deck e área de apoio sobre a lagoa · <span data-info="creditoFotos"></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orientações e Avisos em cartões -->
+    <section class="faixa-secao faixa-secao--verde" id="orientacoes" aria-label="Orientações e avisos">
+      <div class="container grade-duas">
+        <article class="bloco lagoa-cartao" aria-labelledby="sec-orientacoes">
+          <div class="titulo-icone">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+            <h2 id="sec-orientacoes">Orientações para visitantes</h2>
+          </div>
+          <div class="texto-leitura" id="bloco-orientacoes" aria-busy="true">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+        </article>
+        <article class="bloco lagoa-cartao" id="cartao-avisos" aria-labelledby="sec-avisos">
+          <div class="titulo-icone">
+            <span class="icone icone--ocre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg></span>
+            <h2 id="sec-avisos">Avisos</h2>
+          </div>
+          <div class="texto-leitura" id="bloco-avisos" aria-busy="true">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Informações para a visita -->
+    <section class="faixa-secao faixa-secao--branca" aria-labelledby="sec-informacoes">
+      <div class="container">
+        <div class="titulo-icone">
+          <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          <h2 id="sec-informacoes">Informações</h2>
+        </div>
+        <div class="texto-leitura" id="bloco-informacoes" aria-busy="true">
+          <p class="carregando" role="status">Carregando…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como chegar e Contato -->
+    <section class="faixa-secao faixa-secao--creme" aria-label="Como chegar e contato">
+      <div class="container grade-duas">
+        <article class="bloco lagoa-cartao" aria-labelledby="sec-chegar">
+          <div class="titulo-icone">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <h2 id="sec-chegar">Como chegar</h2>
+          </div>
+          <p>A Lagoa do Coroatá fica em Cachoeira Grande, no Maranhão.</p>
+          <p>
+            <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Lagoa+do+Coroat%C3%A1+Cachoeira+Grande+MA"
+               target="_blank" rel="noopener noreferrer">Abrir no Google Maps<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+          </p>
+        </article>
+        <article class="bloco lagoa-cartao" aria-labelledby="sec-contato">
+          <div class="titulo-icone">
+            <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z"/></svg></span>
+            <h2 id="sec-contato">Contato</h2>
+          </div>
+          <div data-contato></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="chamada" aria-labelledby="sec-agendar">
+      <div class="container chamada__conteudo">
+        <div>
+          <h2 id="sec-agendar">Quer visitar?</h2>
+          <p>As reservas têm limite de 50 pessoas por dia de visita. Garanta a sua vaga pelo site.</p>
+        </div>
+        <a class="botao botao--claro" href="agendar.html">Agendar visita</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

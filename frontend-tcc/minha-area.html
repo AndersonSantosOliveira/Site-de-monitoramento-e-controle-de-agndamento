@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha área · Lagoa do Coroatá</title>
+  <meta name="description" content="Suas reservas na Lagoa do Coroatá: veja, cancele até a véspera e atualize seu nome.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/minha-area.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span>
+        <div>
+          <p class="sobretitulo">Sua conta</p>
+          <h1>Minha área</h1>
+          <p class="pagina-cabeca__intro">Seus dados e suas reservas. O QR code de cada reserva vai para o seu e-mail.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container conteudo-pagina" id="acesso">
+      <p class="carregando" role="status">Verificando seu acesso…</p>
+    </div>
+
+    <div class="container duas-colunas conteudo-pagina" id="area" hidden>
+      <section class="bloco" aria-labelledby="titulo-reservas">
+        <div class="titulo-icone">
+          <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 8v1.5M14 11.25v1.5M14 14.5V16"/></svg></span>
+          <h2 id="titulo-reservas" tabindex="-1">Minhas reservas</h2>
+        </div>
+        <div class="area-mensagem" id="reservas-mensagem" hidden></div>
+        <div id="reservas" aria-busy="true">
+          <p class="carregando" role="status">Carregando suas reservas…</p>
+        </div>
+        <nav class="paginacao" id="reservas-paginacao" aria-label="Páginas de reservas" hidden></nav>
+        <p class="espaco-acima"><a class="botao" href="agendar.html">Agendar nova visita</a></p>
+      </section>
+
+      <aside class="bloco lateral" aria-labelledby="titulo-dados">
+        <div class="titulo-icone">
+          <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span>
+          <h2 id="titulo-dados">Meus dados</h2>
+        </div>
+        <dl class="detalhes">
+          <dt>Nome</dt>
+          <dd id="dado-nome"></dd>
+          <dt>E-mail</dt>
+          <dd id="dado-email"></dd>
+          <dt>Celular</dt>
+          <dd id="dado-telefone"></dd>
+        </dl>
+        <p class="nota">Só o nome pode ser alterado por aqui.</p>
+
+        <button type="button" class="botao botao--pequeno botao--contorno" id="editar-nome"
+                aria-expanded="false" aria-controls="form-nome">Editar nome</button>
+
+        <form id="form-nome" class="formulario espaco-acima" novalidate hidden>
+          <div class="campo">
+            <label for="novo-nome">Nome completo</label>
+            <input id="novo-nome" name="nome" type="text" autocomplete="name" required
+                   aria-describedby="novo-nome-dica novo-nome-erro">
+            <p class="campo__dica" id="novo-nome-dica">Só letras e espaços.</p>
+            <p class="campo__erro" id="novo-nome-erro"></p>
+          </div>
+          <div class="formulario__acoes">
+            <button type="submit" class="botao botao--pequeno" id="salvar-nome">Salvar nome</button>
+            <button type="button" class="botao-link" id="cancelar-nome">Cancelar</button>
+          </div>
+        </form>
+        <div class="area-mensagem" id="nome-mensagem" hidden></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

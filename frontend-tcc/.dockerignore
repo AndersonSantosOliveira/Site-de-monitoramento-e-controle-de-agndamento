@@ -1,0 +1,7 @@
+Dockerfile
+.dockerignore
+*.md
+docs/
+.git/
+.vscode/
+node_modules/

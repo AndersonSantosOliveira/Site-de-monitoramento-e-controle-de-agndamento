@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcionários · Lagoa do Coroatá</title>
+  <meta name="description" content="Cadastro e edição dos funcionários que usam o painel da Lagoa do Coroatá.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/funcionarios.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.1c2.6.3 4.3 2.5 4.3 5.4"/></svg></span>
+        <div>
+          <p class="sobretitulo">Administração</p>
+          <h1>Funcionários</h1>
+          <p class="pagina-cabeca__intro">Cadastre e mantenha a equipe que usa o painel.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container conteudo-pagina" id="acesso">
+      <p class="carregando" role="status">Verificando seu acesso…</p>
+    </div>
+
+    <div class="container duas-colunas conteudo-pagina" id="area" hidden>
+      <section class="bloco" aria-labelledby="titulo-lista">
+        <div class="titulo-icone">
+          <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.1c2.6.3 4.3 2.5 4.3 5.4"/></svg></span>
+          <h2 id="titulo-lista" tabindex="-1">Equipe cadastrada</h2>
+        </div>
+        <div class="area-mensagem" id="lista-mensagem" hidden></div>
+        <div id="lista" aria-busy="true"><p class="carregando" role="status">Carregando…</p></div>
+        <nav class="paginacao" id="lista-paginacao" aria-label="Páginas de funcionários" hidden></nav>
+      </section>
+
+      <section class="bloco lateral" aria-labelledby="titulo-form">
+        <div class="titulo-icone">
+          <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.4M18 14v6M15 17h6"/></svg></span>
+          <h2 id="titulo-form" tabindex="-1">Novo funcionário</h2>
+        </div>
+        <p class="nota" id="form-nota">Todo funcionário novo entra como colaborador.</p>
+
+        <form id="form-funcionario" class="formulario" novalidate>
+          <div class="campo">
+            <label for="func-nome">Nome</label>
+            <input id="func-nome" name="nome" type="text" autocomplete="off" required
+                   aria-describedby="func-nome-erro">
+            <p class="campo__erro" id="func-nome-erro"></p>
+          </div>
+
+          <div class="campo">
+            <label for="func-email">E-mail</label>
+            <input id="func-email" name="email" type="email" autocomplete="off" inputmode="email" required
+                   aria-describedby="func-email-erro">
+            <p class="campo__erro" id="func-email-erro"></p>
+          </div>
+
+          <div class="campo">
+            <label for="func-senha">Senha</label>
+            <div class="campo-senha">
+              <input id="func-senha" name="senha" type="password" autocomplete="new-password" maxlength="20"
+                     aria-describedby="func-senha-dica func-senha-requisitos func-senha-erro">
+              <button type="button" class="botao-mostrar" id="func-mostrar">Mostrar senha</button>
+            </div>
+            <p class="campo__dica" id="func-senha-dica" hidden>Deixe em branco para manter a senha atual.</p>
+            <ul class="requisitos" id="func-senha-requisitos" aria-label="A senha precisa ter"></ul>
+            <p class="campo__erro" id="func-senha-erro"></p>
+          </div>
+
+          <div class="area-mensagem" id="form-mensagem" hidden></div>
+
+          <div class="formulario__acoes">
+            <button type="submit" class="botao" id="func-salvar">Cadastrar funcionário</button>
+            <button type="button" class="botao-link" id="func-cancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

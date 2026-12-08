@@ -1,0 +1,2247 @@
+/* =====================================================================
+   Lagoa do Coroatá · estilo único do site
+   Celular primeiro. Cores, sombras, raios e ícones ficam só nos tokens (:root).
+   Contrastes calculados (WCAG): ver comentário ao lado de cada cor.
+   ===================================================================== */
+
+/* 1. Tokens ----------------------------------------------------------- */
+:root {
+  /* Verde-água profundo: base, botões e fundos escuros (tirado da água das fotos) */
+  --petroleo: #0B4F4C;            /* branco sobre ele: 9,4:1 */
+  --petroleo-escuro: #093F3D;     /* hover, fim dos gradientes e status check-in (branco 11,7:1) */
+  --petroleo-profundo: #062B2A;   /* rodapé, foto ampliada e crédito (branco 15,1:1) */
+  --verde-agua-claro: #E4F1EE;    /* faixas, fundo de ícone e cabeçalho de tabela; --texto 13,7:1 */
+
+  /* Azul-água / turquesa: acento secundário (tirado da água das fotos) */
+  --agua: #0F6B69;                /* texto sobre branco 6,3:1; sobre --agua-clara 5,4:1 */
+  --agua-clara: #DDF1EE;          /* fundo de ícone e de status; sobre --petroleo 8:1 */
+
+  /* Areia / creme: fundos */
+  --areia: #F6F2E7;               /* fundo creme */
+  --areia-clara: #FBF9F3;         /* superfícies internas e linhas alternadas */
+  --branco: #FFFFFF;
+
+  /* Acento quente: só em detalhes pequenos */
+  --ocre: #B7792E;                /* linhas e traços (não usar como texto) */
+  --ocre-escuro: #87561C;         /* texto sobre --ocre-claro 5,3:1 */
+  --ocre-claro: #F8ECDA;
+
+  /* Cinzas neutros para texto e bordas */
+  --texto: #1D2420;               /* sobre creme 15:1 */
+  --texto-suave: #4B5651;         /* sobre creme 6,8:1 */
+  --linha: #DDD9CC;               /* bordas de cartão */
+  --linha-campo: #7A847E;         /* bordas de campos e controles (3,9:1 sobre branco) */
+  --linha-escura: rgb(246 242 231 / 0.22); /* divisórias sobre o verde-água profundo */
+  --cinza-claro: #ECECE7;         /* status finalizado */
+
+  /* Erro */
+  --erro: #A3301F;                /* sobre branco 7:1; sobre --erro-claro 6:1 */
+  --erro-escuro: #7E2316;
+  --erro-claro: #FBEAE6;
+
+  --foco: var(--agua);            /* trocado para --agua-clara nas áreas em verde-água profundo */
+
+  /* Gradientes: só entre tons do mesmo verde-água profundo (banner, "Quer visitar?" e rodapé) */
+  --grad-petroleo: linear-gradient(160deg, var(--petroleo) 0%, var(--petroleo-escuro) 100%);
+  --grad-rodape: linear-gradient(180deg, var(--petroleo-escuro) 0%, var(--petroleo-profundo) 100%);
+
+  /* Sombras e véu do diálogo */
+  --sombra: 0 1px 2px rgb(6 43 42 / 0.06), 0 6px 16px rgb(6 43 42 / 0.06);
+  --sombra-hover: 0 2px 4px rgb(6 43 42 / 0.08), 0 12px 28px rgb(6 43 42 / 0.11);
+  --sombra-dialogo: 0 24px 60px rgb(6 43 42 / 0.25);
+  --veu-dialogo: rgb(6 43 42 / 0.72);
+
+  /* Fontes */
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Escala tipográfica */
+  --fs-pequeno: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-rotulo: 0.8125rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-media: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-h3: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-h1: clamp(2.125rem, 1.5rem + 3vw, 3.625rem);
+  --fs-h1-interno: clamp(1.875rem, 1.45rem + 2vw, 2.875rem);
+  --fs-numero: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
+
+  /* Espaçamentos */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+  --esp-secao: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  --esp-cartao: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+
+  /* Raios e bordas */
+  --raio: 12px;                   /* cartões */
+  --raio-p: 8px;                  /* botões e campos */
+  --raio-pilula: 999px;
+  --borda: 1px solid var(--linha);
+
+  /* Tamanhos de ícone */
+  --icone: 2.75rem;
+  --icone-grande: 3.25rem;
+
+  /* Larguras */
+  --largura-max: 72rem;
+  --largura-leitura: 65ch;
+  --margem-lateral: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+
+  /* Ícones aplicados pelo CSS (conteúdo montado pelos JS): mesmo desenho e traço dos SVG inline */
+  --ico-pessoas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5'/%3E%3Ccircle cx='17' cy='9' r='2.4'/%3E%3Cpath d='M16.2 14.1c2.6.3 4.3 2.5 4.3 5.4'/%3E%3C/svg%3E");
+  --ico-ingresso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z'/%3E%3Cpath d='M14 8v1.5M14 11.25v1.5M14 14.5V16'/%3E%3C/svg%3E");
+  --ico-medidor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 17a8.5 8.5 0 1 1 17 0'/%3E%3Cpath d='m12 17 4-5'/%3E%3C/svg%3E");
+  --ico-vazio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5 6 5.5h12l2.5 8v5h-17z'/%3E%3Cpath d='M3.5 13.5h5l1 2h5l1-2h5'/%3E%3C/svg%3E");
+  --ico-balao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z'/%3E%3C/svg%3E");
+  --ico-envelope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E");
+  --ico-relogio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+}
+
+/* 2. Base ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--areia);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  padding-bottom: var(--esp-secao);
+}
+
+/* Páginas que terminam na faixa "Quer visitar?" encostam no rodapé. */
+main:has(> .chamada:last-child) {
+  padding-bottom: 0;
+}
+
+main:focus {
+  outline: none; /* alvo do "pular para o conteúdo" */
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--esp-4);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+p {
+  margin: 0 0 var(--esp-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--petroleo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--agua);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: var(--raio-p);
+}
+
+/* 3. Utilitários ------------------------------------------------------ */
+.container {
+  width: min(100% - 2 * var(--margem-lateral), var(--largura-max));
+  margin-inline: auto;
+}
+
+.texto {
+  max-width: var(--largura-leitura);
+}
+
+.texto-leitura {
+  max-width: var(--largura-leitura);
+  font-size: var(--fs-media);
+  line-height: 1.7;
+}
+
+.texto-leitura h2,
+.texto-leitura h3 {
+  margin-bottom: var(--esp-3);
+}
+
+.texto-leitura h3 {
+  font-size: var(--fs-h3);
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rótulo pequeno em maiúsculas acima dos títulos */
+.sobretitulo,
+.rotulo-secao {
+  margin: 0 0 var(--esp-2);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--agua);
+}
+
+.rotulo-secao {
+  margin-bottom: var(--esp-4);
+  color: var(--texto-suave);
+}
+
+.nota {
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+.carregando {
+  color: var(--texto-suave);
+}
+
+.mensagem-erro {
+  color: var(--erro);
+  font-weight: 600;
+}
+
+.espaco-acima {
+  margin-top: var(--esp-5);
+}
+
+/* Link com seta desenhada em CSS (sem caractere lido pelo leitor de tela) */
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-weight: 600;
+}
+
+.link-seta::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.link-topo {
+  margin-bottom: var(--esp-5);
+}
+
+/* 4. Ícones ----------------------------------------------------------- */
+/* Círculo com fundo claro de uma das três famílias de cor; SVG de linha (traço 1,75). */
+.icone {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--icone);
+  height: var(--icone);
+  border-radius: 50%;
+}
+
+.icone svg {
+  display: block;
+}
+
+.icone--verde { background: var(--verde-agua-claro); color: var(--petroleo); }
+.icone--agua  { background: var(--agua-clara);  color: var(--agua); }
+.icone--ocre  { background: var(--ocre-claro);  color: var(--ocre-escuro); }
+
+.icone--grande {
+  width: var(--icone-grande);
+  height: var(--icone-grande);
+}
+
+/* Ícone + título na mesma linha */
+.titulo-icone {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.titulo-icone h2,
+.titulo-icone .sobretitulo {
+  margin: 0;
+}
+
+
+/* 5. Botões ----------------------------------------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 2.75rem;
+  padding: var(--esp-2) var(--esp-5);
+  border: 1px solid var(--petroleo);
+  border-radius: var(--raio-p);
+  background: var(--petroleo);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.botao:hover {
+  border-color: var(--petroleo-escuro);
+  background: var(--petroleo-escuro);
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.botao--contorno {
+  background: var(--branco);
+  color: var(--petroleo);
+}
+
+.botao--contorno:hover {
+  border-color: var(--petroleo);
+  background: var(--verde-agua-claro);
+  color: var(--petroleo);
+}
+
+.botao--pequeno {
+  min-height: 2.25rem;
+  padding: var(--esp-1) var(--esp-4);
+  font-size: var(--fs-pequeno);
+}
+
+/* Botão claro sobre verde-água profundo: --petroleo sobre --areia 8,4:1 */
+.botao--claro {
+  min-height: 3rem;
+  padding-inline: var(--esp-6);
+  border-color: var(--areia);
+  background: var(--areia);
+  color: var(--petroleo);
+}
+
+.botao--claro:hover {
+  border-color: var(--branco);
+  background: var(--branco);
+  color: var(--petroleo-escuro);
+}
+
+.botao--perigo {
+  border-color: var(--erro);
+  background: var(--erro);
+  color: var(--branco);
+}
+
+.botao--perigo:hover {
+  border-color: var(--erro-escuro);
+  background: var(--erro-escuro);
+}
+
+.botao:disabled,
+.botao-link:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.botao-link {
+  padding: var(--esp-1) 0;
+  border: 0;
+  background: none;
+  color: var(--petroleo);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.botao-link:hover {
+  color: var(--agua);
+  text-decoration-thickness: 2px;
+}
+
+/* 6. Pular para o conteúdo -------------------------------------------- */
+.pular {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 100;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-p);
+  background: var(--petroleo);
+  color: var(--branco);
+  font-weight: 600;
+  transform: translateY(-200%);
+  --foco: var(--ocre);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+/* 7. Cabeçalho -------------------------------------------------------- */
+.topo {
+  border-bottom: var(--borda);
+  background: var(--branco);
+}
+
+.topo__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3) var(--esp-5);
+  padding-block: var(--esp-3);
+}
+
+.marca {
+  display: inline-flex;
+  flex-direction: column;
+  color: var(--texto);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--petroleo);
+}
+
+.marca__nome {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-media);
+  font-weight: 600;
+  color: var(--petroleo);
+}
+
+.marca__local {
+  font-size: var(--fs-rotulo);
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+.menu-botao {
+  min-height: 2.75rem;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  flex-basis: 100%;
+  padding-block: var(--esp-3) var(--esp-2);
+  border-top: var(--borda);
+}
+
+.topo--aberto .menu {
+  display: block;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__links {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.menu__links a,
+.conta a:not(.botao) {
+  display: block;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-p);
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu__links a:hover,
+.conta a:not(.botao):hover {
+  background: var(--areia);
+  color: var(--petroleo);
+}
+
+/* Item ativo: fundo suave + sublinhado */
+.menu__links a[aria-current="page"],
+.conta a[aria-current="page"] {
+  background: var(--verde-agua-claro);
+  color: var(--petroleo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* "Agendar visita" do menu: botão de cor cheia */
+.menu__links a[href="agendar.html"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-top: var(--esp-2);
+  padding-inline: var(--esp-4);
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
+.menu__links a[href="agendar.html"]:hover {
+  background: var(--petroleo-escuro);
+  color: var(--branco);
+}
+
+.menu__links a[href="agendar.html"][aria-current="page"] {
+  background: var(--petroleo-escuro);
+  color: var(--branco);
+}
+
+.conta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+  margin-top: var(--esp-3);
+  padding-top: var(--esp-3);
+  border-top: var(--borda);
+}
+
+.conta__nome {
+  max-width: 14rem;
+  overflow: hidden;
+  font-size: var(--fs-pequeno);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 60em) {
+  .menu-botao {
+    display: none;
+  }
+
+  .topo__barra {
+    flex-wrap: nowrap;
+  }
+
+  .menu,
+  .topo--aberto .menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-5);
+    padding: 0;
+    border: 0;
+  }
+
+  .menu .menu__links {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-1);
+    margin-left: var(--esp-5);
+  }
+
+  .menu__links a[href="agendar.html"] {
+    margin: 0 0 0 var(--esp-2);
+  }
+
+  .conta {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+/* Aviso de página (mensagem vinda de outra página) */
+.aviso-pagina {
+  margin-block: var(--esp-5) 0;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--ocre);
+  border-radius: var(--raio-p);
+  background: var(--ocre-claro);
+}
+
+/* 8. Rodapé ----------------------------------------------------------- */
+.rodape {
+  padding-block: var(--esp-8) var(--esp-5);
+  background: var(--petroleo-profundo);
+  background-image: var(--grad-rodape);
+  color: var(--areia);
+  font-size: var(--fs-pequeno);
+  --foco: var(--agua-clara);
+}
+
+.rodape a {
+  color: var(--areia);
+}
+
+.rodape a:hover {
+  color: var(--branco);
+}
+
+.rodape p {
+  margin-bottom: var(--esp-2);
+}
+
+.rodape__grade {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.rodape__titulo {
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--agua-clara);
+}
+
+.rodape .marca__nome {
+  display: block;
+  margin-bottom: var(--esp-1);
+  font-size: var(--fs-h3);
+  color: var(--branco);
+}
+
+.rodape__base {
+  display: grid;
+  gap: var(--esp-1);
+  margin-top: var(--esp-7);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--linha-escura);
+}
+
+.rodape__base p {
+  margin: 0;
+}
+
+.rodape__aviso {
+  font-size: var(--fs-rotulo);
+}
+
+@media (min-width: 48em) {
+  .rodape__grade {
+    grid-template-columns: 2fr 1.4fr 1fr;
+  }
+
+  .rodape__base {
+    grid-template-columns: auto 1fr;
+    gap: var(--esp-5);
+  }
+
+  .rodape__aviso {
+    text-align: right;
+  }
+}
+
+/* Lista de contato (rodapé e cartão "Contato"): ícone pequeno em cada linha */
+.contato {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contato li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--esp-1);
+  padding-left: 1.75rem;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.contato li::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: var(--agua);
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+.rodape .contato li::before {
+  background-color: var(--agua-clara);
+}
+
+.contato li:nth-child(1) { --ico: var(--ico-balao); }
+.contato li:nth-child(2) { --ico: var(--ico-envelope); }
+.contato li:nth-child(3) { --ico: var(--ico-relogio); }
+
+/* 9. Faixas de seção (ritmo: creme, branco, verde-água claro) ----------- */
+.faixa-secao {
+  padding-block: var(--esp-secao);
+}
+
+.faixa-secao--creme  { background: var(--areia); }
+.faixa-secao--branca { background: var(--branco); }
+.faixa-secao--verde  { background: var(--verde-agua-claro); }
+
+.faixa-secao--colada {
+  padding-top: var(--esp-6);
+}
+
+.secao__cabeca {
+  max-width: var(--largura-leitura);
+  margin-bottom: var(--esp-6);
+}
+
+.secao__cabeca h2 {
+  margin-bottom: var(--esp-2);
+}
+
+.secao__cabeca .icone {
+  margin-bottom: var(--esp-4);
+}
+
+/* 10. Cartões --------------------------------------------------------- */
+.bloco,
+.painel-bloco {
+  padding: var(--esp-cartao);
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bloco:hover,
+.painel-bloco:hover {
+  box-shadow: var(--sombra-hover);
+}
+
+.bloco > h2,
+.painel-bloco > h2,
+.bloco .titulo-icone h2,
+.painel-bloco .titulo-icone h2 {
+  font-size: var(--fs-h3);
+}
+
+/* Superfície interna (dentro de outro cartão): sem sombra */
+.cartao {
+  padding: var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--areia-clara);
+}
+
+.cartao h3 {
+  margin-bottom: var(--esp-3);
+}
+
+.grade-duas {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 48em) {
+  .grade-duas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bloco--icone > .icone {
+  margin-bottom: var(--esp-4);
+}
+
+.texto-bloco h3 {
+  margin-bottom: var(--esp-3);
+}
+
+/* Movimento só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .passo:hover,
+  .rapida:hover,
+  .galeria figure:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* 11. Início: banner --------------------------------------------------- */
+/* Celular: foto 4:3 em cima, painel verde-água profundo embaixo. Desktop: painel à esquerda, foto à direita. */
+.banner {
+  display: flex;
+  flex-direction: column;
+  background: var(--petroleo);
+}
+
+.banner__midia {
+  position: relative;
+  order: -1;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+/* A foto fica 15% mais larga que o quadro, presa à esquerda: o canto direito (pano vermelho
+   no alto da foto) sai do quadro. A altura escolhe o trecho com céu, mata e água. */
+.banner__foto {
+  width: 115%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left 61%;
+}
+
+.banner__credito {
+  position: absolute;
+  right: var(--esp-3);
+  bottom: var(--esp-3);
+  padding: 2px var(--esp-3);
+  border-radius: var(--raio-pilula);
+  background: var(--petroleo-profundo);
+  color: var(--branco);
+  font-size: var(--fs-rotulo);
+}
+
+.banner__credito:empty {
+  display: none;
+}
+
+/* Painel sólido com gradiente muito sutil do mesmo verde-água profundo. Texto branco 9,4:1 (ou mais, no tom escuro). */
+.banner__painel {
+  display: grid;
+  align-content: center;
+  padding: var(--esp-7) var(--margem-lateral);
+  background-image: var(--grad-petroleo);
+  color: var(--branco);
+  --foco: var(--agua-clara);
+}
+
+.banner__conteudo {
+  max-width: 34rem;
+}
+
+.banner .sobretitulo {
+  color: var(--agua-clara);
+}
+
+.banner h1 {
+  max-width: 14ch;
+  margin-bottom: var(--esp-4);
+  color: var(--branco);
+}
+
+.banner__chamada {
+  max-width: 40ch;
+  font-size: var(--fs-media);
+  color: var(--areia);
+}
+
+/* Celular: botão numa linha e os dois links embaixo, um por linha, alinhados à esquerda.
+   A partir de 30em: botão à esquerda e os dois links juntos ao lado dele. */
+.banner__acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-4);
+  margin-top: var(--esp-6);
+}
+
+.banner__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+@media (min-width: 30em) {
+  .banner__acoes {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--esp-5);
+  }
+}
+
+.banner__acoes a:not(.botao) {
+  color: var(--branco);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.banner__acoes a:not(.botao):hover {
+  color: var(--agua-clara);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 56em) {
+  .banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(28rem, 72vh, 42rem);
+  }
+
+  .banner__midia {
+    order: 0;
+    aspect-ratio: auto;
+  }
+
+  .banner__foto {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+
+  /* Texto alinhado à margem do .container */
+  .banner__painel {
+    padding-block: var(--esp-8);
+    padding-left: max(var(--margem-lateral), calc((100vw - var(--largura-max)) / 2));
+    padding-right: var(--esp-7);
+  }
+}
+
+/* 12. Início: agora na lagoa ------------------------------------------- */
+.agora {
+  padding-block: var(--esp-6);
+}
+
+.agora__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-5);
+  margin-bottom: var(--esp-5);
+}
+
+.agora__cabeca .titulo-icone {
+  margin: 0;
+}
+
+.agora__hora {
+  margin: 0;
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+.agora__nota {
+  margin-top: var(--esp-3);
+}
+
+.agora .mensagem-erro {
+  margin-top: var(--esp-3);
+}
+
+/* 13. Cartões de números (início, painel, disponibilidade) -------------- */
+/* Os <dl class="numeros"> têm sempre três itens: pessoas, vagas e ocupação. */
+.numeros {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-4);
+}
+
+.numeros > div {
+  display: grid;
+  grid-template-columns: var(--icone) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--areia-clara);
+  --ico: var(--ico-pessoas);
+  --icone-fundo: var(--verde-agua-claro);
+  --icone-cor: var(--petroleo);
+}
+
+.numeros > div:nth-child(2) {
+  --ico: var(--ico-ingresso);
+  --icone-fundo: var(--agua-clara);
+  --icone-cor: var(--agua);
+}
+
+.numeros > div:nth-child(3) {
+  --ico: var(--ico-medidor);
+  --icone-fundo: var(--ocre-claro);
+  --icone-cor: var(--ocre-escuro);
+}
+
+/* Círculo (::after) e ícone (::before) ocupam a mesma célula, à esquerda do rótulo e do número */
+.numeros > div::before,
+.numeros > div::after {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.numeros > div::after {
+  width: var(--icone);
+  height: var(--icone);
+  border-radius: 50%;
+  background: var(--icone-fundo);
+}
+
+.numeros > div::before {
+  z-index: 1;
+  justify-self: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  background-color: var(--icone-cor);
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+.numeros dt,
+.numeros dd {
+  grid-column: 2;
+}
+
+.numeros dt {
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.numeros dd {
+  margin: var(--esp-1) 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-numero);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+}
+
+@media (min-width: 40em) {
+  .numeros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.numeros-titulo {
+  margin: var(--esp-6) 0 var(--esp-3);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+/* Barra de ocupação: trilho verde-água claro, preenchimento em --agua */
+.barra {
+  height: 0.75rem;
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-pilula);
+  background: var(--verde-agua-claro);
+  overflow: hidden;
+}
+
+.barra__preenchimento {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: var(--raio-pilula);
+  background: var(--agua);
+  transition: width 0.4s ease;
+}
+
+.barra--clara {
+  background: var(--branco);
+}
+
+/* 14. Início: passos, antes de vir e perguntas ------------------ */
+.passos {
+  display: grid;
+  gap: var(--esp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo .icone {
+  margin-bottom: var(--esp-4);
+}
+
+.passo__numero {
+  margin-bottom: var(--esp-1);
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ocre-escuro);
+}
+
+.passo h3 {
+  margin-bottom: var(--esp-3);
+}
+
+.passo p:last-child {
+  color: var(--texto-suave);
+}
+
+@media (min-width: 48em) {
+  .passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Perguntas frequentes: cabeçalho à esquerda, perguntas em cartões à direita */
+.perguntas-grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 56em) {
+  .perguntas-grade {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--esp-7);
+    align-items: start;
+  }
+}
+
+.perguntas {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.perguntas details {
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--areia-clara);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.perguntas details[open] {
+  border-color: var(--agua);
+  background: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+.perguntas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-4) var(--esp-5);
+  border-radius: var(--raio);
+  font-weight: 600;
+  font-size: var(--fs-media);
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.perguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Seta desenhada em CSS; vira para cima quando aberto */
+.perguntas summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: var(--esp-1);
+  border-right: 2px solid var(--agua);
+  border-bottom: 2px solid var(--agua);
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.perguntas details[open] summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.perguntas summary:hover {
+  color: var(--petroleo);
+}
+
+.perguntas details > div {
+  max-width: var(--largura-leitura);
+  padding: 0 var(--esp-5) var(--esp-5);
+  color: var(--texto);
+}
+
+/* 15. Faixa "Quer visitar?" -------------------------------------------- */
+.chamada {
+  padding-block: var(--esp-8);
+  background: var(--petroleo);
+  background-image: var(--grad-petroleo);
+  color: var(--branco);
+  --foco: var(--agua-clara);
+}
+
+.chamada h2 {
+  margin-bottom: var(--esp-2);
+  color: var(--branco);
+}
+
+.chamada p {
+  max-width: 50ch;
+  margin: 0;
+  font-size: var(--fs-media);
+  color: var(--areia);
+}
+
+.chamada__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: center;
+}
+
+@media (min-width: 48em) {
+  .chamada__conteudo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--esp-7);
+  }
+}
+
+/* 16. Cabeçalho das páginas internas ----------------------------------- */
+.pagina-topo {
+  border-bottom: var(--borda);
+  background: var(--branco);
+}
+
+.pagina-cabeca {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-4);
+  padding-block: var(--esp-7) var(--esp-6);
+}
+
+.pagina-cabeca h1 {
+  margin-bottom: var(--esp-3);
+  font-size: var(--fs-h1-interno);
+}
+
+.pagina-cabeca__intro {
+  max-width: var(--largura-leitura);
+  font-size: var(--fs-media);
+  color: var(--texto-suave);
+}
+
+.pagina-cabeca__intro:empty {
+  display: none;
+}
+
+@media (max-width: 30em) {
+  .pagina-cabeca {
+    flex-direction: column;
+    gap: var(--esp-3);
+  }
+}
+
+.conteudo-pagina {
+  padding-top: var(--esp-6);
+}
+
+/* 17. Mensagens e estados vazios ---------------------------------------- */
+.mensagem {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borda);
+  border-left-width: 4px;
+  border-radius: var(--raio-p);
+  background: var(--branco);
+}
+
+.mensagem--erro {
+  border-color: var(--erro);
+  background: var(--erro-claro);
+  color: var(--erro);
+  font-weight: 600;
+}
+
+.mensagem--sucesso {
+  border-color: var(--linha);
+  border-left-color: var(--petroleo);
+  background: var(--verde-agua-claro);
+}
+
+.mensagem--info {
+  border-left-color: var(--ocre);
+  background: var(--ocre-claro);
+}
+
+/* Depois de check-in automático: destaque forte (branco sobre verde-água profundo 9,4:1) */
+.mensagem--destaque {
+  border-color: var(--petroleo);
+  border-left-color: var(--ocre);
+  background: var(--petroleo);
+  color: var(--branco);
+  font-size: var(--fs-media);
+  font-weight: 600;
+}
+
+.area-mensagem {
+  margin-block: var(--esp-4);
+}
+
+/* Estado vazio: ícone no círculo + frase. O texto fica na 2ª coluna. */
+.vazio {
+  display: grid;
+  grid-template-columns: var(--icone) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--esp-4);
+  margin: 0;
+  padding: var(--esp-5);
+  border: 1px dashed var(--linha-campo);
+  border-radius: var(--raio);
+  background: var(--areia-clara);
+  color: var(--texto-suave);
+}
+
+.vazio::before,
+.vazio::after {
+  content: "";
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.vazio::after {
+  width: var(--icone);
+  height: var(--icone);
+  border-radius: 50%;
+  background: var(--agua-clara);
+}
+
+.vazio::before {
+  z-index: 1;
+  justify-self: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  background-color: var(--agua);
+  -webkit-mask: var(--ico-vazio) center / contain no-repeat;
+  mask: var(--ico-vazio) center / contain no-repeat;
+}
+
+/* 18. Formulários ------------------------------------------------------- */
+.formulario {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: 32rem;
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: var(--petroleo);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+  border-color: var(--agua);
+  outline-offset: 1px;
+}
+
+.campo input[type="file"] {
+  padding: var(--esp-2);
+  background: var(--areia-clara);
+}
+
+.campo input[aria-invalid="true"] {
+  border: 2px solid var(--erro);
+}
+
+.campo__dica {
+  margin: 0;
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+.campo__erro {
+  margin: 0;
+  font-size: var(--fs-pequeno);
+  font-weight: 600;
+  color: var(--erro);
+}
+
+.campo__erro:empty {
+  display: none;
+}
+
+.campo-senha {
+  display: flex;
+  gap: var(--esp-2);
+}
+
+.campo-senha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.botao-mostrar {
+  flex-shrink: 0;
+  padding-inline: var(--esp-3);
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  font-size: var(--fs-pequeno);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-mostrar:hover {
+  border-color: var(--petroleo);
+}
+
+.botao-mostrar[aria-pressed="true"] {
+  border-color: var(--petroleo);
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
+.requisitos {
+  display: grid;
+  gap: 2px;
+  margin: var(--esp-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+.requisito {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+}
+
+.requisito::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.65em;
+  height: 0.65em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.requisito--ok {
+  color: var(--petroleo);
+  font-weight: 600;
+}
+
+.requisito--ok::before {
+  background: currentColor;
+}
+
+.formulario__acoes,
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-5);
+}
+
+.linha-campos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--esp-3);
+}
+
+.linha-campos .campo {
+  flex: 1 1 12rem;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-weight: 600;
+}
+
+.opcao input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--petroleo);
+}
+
+/* 19. Alternador (Entrar/Criar conta) e abas do painel ------------------ */
+.alternador {
+  display: inline-flex;
+  gap: var(--esp-1);
+  margin-bottom: var(--esp-6);
+  padding: var(--esp-1);
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--areia);
+}
+
+.alternador a {
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-p);
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.alternador a:hover {
+  background: var(--branco);
+  color: var(--petroleo);
+}
+
+.alternador a[aria-current="true"],
+.alternador a[aria-selected="true"] {
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
+/* Abas do painel: barra com sublinhado grosso na aba ativa */
+.alternador.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: 100%;
+  margin-bottom: var(--esp-5);
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--linha);
+  border-radius: 0;
+  background: none;
+}
+
+.alternador.abas a {
+  margin-bottom: -2px;
+  padding: var(--esp-3) var(--esp-5);
+  border-bottom: 3px solid transparent;
+  border-radius: var(--raio-p) var(--raio-p) 0 0;
+  color: var(--texto-suave);
+}
+
+.alternador.abas a:hover {
+  background: var(--branco);
+  color: var(--petroleo);
+}
+
+.alternador.abas a[aria-selected="true"] {
+  border-bottom-color: var(--petroleo);
+  background: var(--branco);
+  color: var(--petroleo);
+}
+
+[role="tabpanel"]:focus-visible {
+  outline-offset: 6px;
+}
+
+/* 20. Duas colunas (entrar, agendar, minha área, funcionários) ---------- */
+.duas-colunas {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.lateral h2 {
+  font-size: var(--fs-h3);
+}
+
+@media (min-width: 56em) {
+  .duas-colunas {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--esp-6);
+  }
+}
+
+.lista-numerada {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.lista-numerada li {
+  padding-left: var(--esp-1);
+}
+
+.lista-numerada li + li {
+  margin-top: var(--esp-3);
+}
+
+.lista-numerada + * {
+  margin-top: var(--esp-5);
+}
+
+.lista-numerada li::marker {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--agua);
+}
+
+/* 21. Detalhes, códigos e status ---------------------------------------- */
+.detalhes {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--esp-2) var(--esp-5);
+  margin: 0 0 var(--esp-4);
+}
+
+.detalhes dt {
+  color: var(--texto-suave);
+}
+
+.detalhes dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.codigo {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+.codigo--grande {
+  font-size: var(--fs-h3);
+  color: var(--petroleo);
+}
+
+/* Status: sempre com texto; cor e ponto só reforçam. Mesmas cores em todas as telas.
+   livre/confirmado = água · check-in/na lagoa = verde cheio · poucas vagas = ocre ·
+   lotado/cancelado = vermelho (cancelado com borda tracejada) · finalizado = cinza. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 1px var(--esp-3) 1px var(--esp-2);
+  border: 1px solid;
+  border-radius: var(--raio-pilula);
+  font-size: var(--fs-pequeno);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--confirmado,
+.status--livre {
+  border-color: var(--agua);
+  background: var(--agua-clara);
+  color: var(--agua);
+}
+
+.status--check-in,
+.status--ativo {
+  border-color: var(--petroleo-escuro);
+  background: var(--petroleo-escuro);
+  color: var(--branco);
+}
+
+.status--poucas {
+  border-color: var(--ocre);
+  background: var(--ocre-claro);
+  color: var(--ocre-escuro);
+}
+
+.status--lotado {
+  border-color: var(--erro);
+  background: var(--erro-claro);
+  color: var(--erro);
+}
+
+.status--cancelado {
+  border-color: var(--erro);
+  border-style: dashed;
+  background: var(--erro-claro);
+  color: var(--erro);
+}
+
+.status--finalizado {
+  border-color: var(--linha-campo);
+  background: var(--cinza-claro);
+  color: var(--texto-suave);
+}
+
+.situacao {
+  margin: var(--esp-2) 0 var(--esp-4);
+  font-weight: 600;
+}
+
+/* Aviso de lotação ao lado de "Registrar entrada" */
+.aviso-vagas {
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-left: 4px solid var(--ocre);
+  border-radius: var(--raio-p);
+  background: var(--ocre-claro);
+  font-size: var(--fs-pequeno);
+  font-weight: 600;
+}
+
+.aviso-vagas:empty {
+  display: none;
+}
+
+/* 22. Listas (reservas e registros) ------------------------------------- */
+.lista-itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--esp-3);
+  padding-block: var(--esp-4);
+  border-top: var(--borda);
+}
+
+.item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.item__titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-media);
+  font-weight: 600;
+}
+
+.item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 40em) {
+  .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-4);
+  margin-top: var(--esp-5);
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+/* 23. Tabelas ----------------------------------------------------------- */
+.tabela-rolagem {
+  overflow-x: auto;
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela caption {
+  padding: var(--esp-3) var(--esp-4);
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--esp-3) var(--esp-4);
+  border-bottom: var(--borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabela thead th {
+  border-top: var(--borda);
+  background: var(--verde-agua-claro);
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--petroleo);
+  white-space: nowrap;
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: var(--areia-clara);
+}
+
+.tabela tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabela tbody tr:hover {
+  background: var(--areia);
+}
+
+.tabela tbody th {
+  font-weight: 600;
+}
+
+.tabela .acoes {
+  gap: var(--esp-2) var(--esp-4);
+}
+
+.tabela button[aria-current="date"] {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+
+/* 24. Diálogo ----------------------------------------------------------- */
+.dialogo {
+  width: min(100% - 2rem, 32rem);
+  padding: var(--esp-6);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto);
+  box-shadow: var(--sombra-dialogo);
+}
+
+.dialogo::backdrop {
+  background: var(--veu-dialogo);
+}
+
+.dialogo h2 {
+  font-size: var(--fs-h3);
+}
+
+.dialogo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+
+/* 25. Galeria ----------------------------------------------------------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 2.5rem;
+  padding: var(--esp-1) var(--esp-4);
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-pilula);
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filtro:hover {
+  border-color: var(--petroleo);
+  background: var(--verde-agua-claro);
+}
+
+/* Selecionado: cor cheia + marca de seleção (não depende só da cor) */
+.filtro[aria-pressed="true"] {
+  border-color: var(--petroleo);
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
+.filtro[aria-pressed="true"]::before {
+  content: "";
+  width: 0.35em;
+  height: 0.7em;
+  margin: -0.15em 0.1em 0 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--esp-5);
+  margin: var(--esp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cartão da foto: legenda abaixo da imagem, sem cobrir a foto */
+.galeria figure {
+  height: 100%;
+  border: var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.galeria figure:hover {
+  box-shadow: var(--sombra-hover);
+}
+
+.galeria__abrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio) var(--raio) 0 0;
+  background: var(--verde-agua-claro);
+  cursor: zoom-in;
+}
+
+.galeria__abrir img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--raio) var(--raio) 0 0;
+}
+
+.galeria figcaption {
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+  font-size: var(--fs-pequeno);
+}
+
+.galeria__legenda {
+  margin: 0;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.galeria__credito {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 56em) {
+  .galeria > li:first-child {
+    grid-column: span 2;
+  }
+
+  .galeria > li:first-child .galeria__abrir img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.dialogo--foto {
+  width: min(100% - 2rem, 64rem);
+  padding: var(--esp-4);
+}
+
+/* Ampliação: foto inteira, sem cortar nem esticar (horizontal ou vertical). */
+.ampliada__midia {
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio-p);
+  background: var(--petroleo-profundo);
+}
+
+.ampliada__midia img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+}
+
+.ampliada__texto {
+  margin-top: var(--esp-3);
+}
+
+.ampliada__texto p {
+  margin: 0;
+}
+
+/* 26. A Lagoa ----------------------------------------------------------- */
+.rapidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rapida {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-5);
+}
+
+.rapida__rotulo {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.rapida__valor {
+  margin: var(--esp-1) 0 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Sobre a lagoa: texto + fotos (abaixo no celular, ao lado no desktop) */
+.lagoa-sobre {
+  display: grid;
+  gap: var(--esp-7);
+}
+
+@media (min-width: 64em) {
+  .lagoa-sobre {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lagoa-sobre .foto-par {
+    position: sticky;
+    top: var(--esp-5);
+  }
+}
+
+/* Par de fotos verticais, sem véu */
+.foto-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-4);
+  max-width: 40rem;
+}
+
+.foto-par img {
+  width: 100%;
+  height: auto; /* mantém a proporção 3:4 real */
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.foto-par figcaption {
+  margin-top: var(--esp-2);
+  font-size: var(--fs-pequeno);
+  color: var(--texto-suave);
+}
+
+.lagoa-cartao .texto-leitura {
+  font-size: var(--fs-base);
+}
+
+.lagoa-cartao > p {
+  margin: 0 0 var(--esp-4);
+}
+
+.lagoa-cartao > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Avisos com conteúdo: destaque suave em ocre (classe ligada pelo a-lagoa.js) */
+.lagoa-cartao--aviso {
+  border-color: var(--ocre);
+  border-left-width: 4px;
+  background: var(--ocre-claro);
+}
+
+/* 27. Política de privacidade ------------------------------------------ */
+.artigo {
+  max-width: 52rem;
+}
+
+.artigo-secao {
+  padding-block: var(--esp-5);
+  border-top: var(--borda);
+}
+
+.artigo-secao:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.artigo-secao:last-child {
+  padding-bottom: 0;
+}
+
+.artigo-secao h2 {
+  margin-bottom: var(--esp-3);
+  font-size: var(--fs-h3);
+}
+
+.artigo-secao ul {
+  margin: 0 0 var(--esp-4);
+  padding-left: 1.25em;
+}
+
+/* 28. Painel ------------------------------------------------------------ */
+.painel-grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 64em) {
+  .painel-grade--duas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Leitor de QR code */
+.dialogo--leitor {
+  width: min(100% - 2rem, 36rem);
+  padding: var(--esp-5);
+}
+
+.leitor {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--raio-p);
+  background: var(--petroleo-profundo);
+}
+
+.leitor__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leitor__moldura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(60%, 16rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--areia);
+  border-radius: var(--raio);
+}
+
+.leitor__estado {
+  margin: var(--esp-3) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.leitor-opcoes {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+  padding-top: var(--esp-4);
+  border-top: var(--borda);
+}
+
+/* 29. Movimento --------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

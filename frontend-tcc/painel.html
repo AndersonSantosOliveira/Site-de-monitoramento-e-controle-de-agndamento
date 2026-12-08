@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da equipe · Lagoa do Coroatá</title>
+  <meta name="description" content="Painel da equipe da Lagoa do Coroatá: check-in, check-out, registro na entrada e números do dia.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/painel.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--verde icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3.5h6v3H9zM9 11h6M9 15h4"/></svg></span>
+        <div>
+          <p class="sobretitulo">Equipe</p>
+          <h1>Painel</h1>
+          <p class="pagina-cabeca__intro" id="painel-hoje"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container conteudo-pagina" id="acesso">
+      <p class="carregando" role="status">Verificando seu acesso…</p>
+    </div>
+
+    <div class="container conteudo-pagina" id="area" hidden>
+      <div class="alternador abas" id="abas" role="tablist" aria-label="Seções do painel">
+        <a href="#atendimento" id="aba-atendimento" role="tab" data-aba="atendimento" aria-controls="atendimento" aria-selected="true">Atendimento</a>
+        <a href="#reservas" id="aba-reservas" role="tab" data-aba="reservas" aria-controls="reservas" aria-selected="false" tabindex="-1">Reservas</a>
+        <a href="#visitantes" id="aba-visitantes" role="tab" data-aba="visitantes" aria-controls="visitantes" aria-selected="false" tabindex="-1">Visitantes</a>
+        <a href="#numeros" id="aba-numeros" role="tab" data-aba="numeros" aria-controls="numeros" aria-selected="false" tabindex="-1">Números</a>
+      </div>
+
+      <!-- Aba: Atendimento -->
+      <div class="painel-grade" id="atendimento" role="tabpanel" aria-labelledby="aba-atendimento" tabindex="0">
+
+        <!-- Ocupação ao vivo -->
+        <section class="painel-bloco" aria-labelledby="titulo-agora">
+          <div class="titulo-icone">
+            <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span>
+            <h2 id="titulo-agora">Agora na lagoa</h2>
+          </div>
+          <p class="carregando" id="agora-estado" role="status">Carregando a ocupação…</p>
+          <dl class="numeros">
+            <div>
+              <dt>Pessoas na lagoa agora</dt>
+              <dd id="agora-ocupacao">—</dd>
+            </div>
+            <div>
+              <dt>Vagas agora</dt>
+              <dd id="agora-vagas">—</dd>
+            </div>
+            <div>
+              <dt>Ocupação</dt>
+              <dd id="agora-percentual">—</dd>
+            </div>
+          </dl>
+          <div class="barra barra--clara espaco-acima" id="agora-barra" role="progressbar"
+               aria-label="Ocupação da lagoa agora" aria-valuemin="0" aria-valuemax="100">
+            <span class="barra__preenchimento"></span>
+          </div>
+          <p class="nota" id="agora-hora"></p>
+          <p class="nota">Conta quem fez check-in e quem entrou por registro local. Atualiza sozinho a cada 30 segundos.</p>
+          <p class="mensagem mensagem--erro" id="agora-erro" role="alert" hidden></p>
+        </section>
+
+        <div class="painel-grade painel-grade--duas">
+          <!-- Buscar reserva -->
+          <section class="painel-bloco" aria-labelledby="titulo-busca">
+            <div class="titulo-icone">
+              <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v.01M14 20h.01M17 20h3v-3"/></svg></span>
+              <h2 id="titulo-busca">Buscar reserva por código</h2>
+            </div>
+            <form id="form-busca" class="formulario" novalidate>
+              <div class="linha-campos">
+                <div class="campo">
+                  <label for="busca-codigo">Código da reserva</label>
+                  <input id="busca-codigo" name="codigo" type="text" autocomplete="off" autocapitalize="characters"
+                         spellcheck="false" enterkeyhint="search" required
+                         aria-describedby="busca-codigo-dica busca-codigo-erro">
+                </div>
+                <button type="submit" class="botao" id="busca-botao">Buscar</button>
+                <button type="button" class="botao botao--contorno" id="qr-abrir" aria-haspopup="dialog">Ler QR code</button>
+              </div>
+              <p class="campo__dica" id="busca-codigo-dica">Digite o código e aperte Enter, use um leitor USB ou leia o QR code da reserva.</p>
+              <p class="campo__erro" id="busca-codigo-erro"></p>
+            </form>
+
+            <div class="leitor-opcoes">
+              <div class="opcao">
+                <input type="checkbox" id="qr-auto" aria-describedby="qr-auto-dica">
+                <label for="qr-auto">Fazer check-in automático ao ler</label>
+              </div>
+              <p class="campo__dica" id="qr-auto-dica">Vale só para QR code (câmera ou foto) de reserva de hoje com status Confirmada. Desligado, você confirma com um toque no botão.</p>
+              <div class="campo">
+                <label for="qr-foto">Escolher foto do QR</label>
+                <input type="file" id="qr-foto" accept="image/*" capture="environment" aria-describedby="qr-foto-dica">
+                <p class="campo__dica" id="qr-foto-dica">Use se a câmera não abrir: tire ou escolha uma foto em que o QR code apareça inteiro.</p>
+              </div>
+            </div>
+            <div class="area-mensagem" id="busca-mensagem" hidden></div>
+            <div id="busca-resultado" class="espaco-acima"></div>
+          </section>
+
+          <!-- Registro local -->
+          <section class="painel-bloco" aria-labelledby="titulo-registro">
+            <div class="titulo-icone">
+              <span class="icone icone--ocre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3.5h6v3H9zM9 11h6M9 15h4"/></svg></span>
+              <h2 id="titulo-registro">Registro na entrada (sem reserva)</h2>
+            </div>
+            <form id="form-registro" class="formulario" novalidate>
+              <div class="campo">
+                <label for="reg-nome">Nome do responsável</label>
+                <input id="reg-nome" name="nomeResponsavel" type="text" autocomplete="off" required
+                       aria-describedby="reg-nome-erro">
+                <p class="campo__erro" id="reg-nome-erro"></p>
+              </div>
+              <div class="campo">
+                <label for="reg-quantidade">Quantidade de pessoas</label>
+                <input id="reg-quantidade" name="quantidadePessoas" type="number" min="1" max="50" step="1"
+                       value="1" inputmode="numeric" required aria-describedby="reg-quantidade-erro">
+                <p class="campo__erro" id="reg-quantidade-erro"></p>
+              </div>
+              <div class="formulario__acoes">
+                <button type="submit" class="botao" id="reg-botao" aria-describedby="reg-lotado">Registrar entrada</button>
+                <p class="aviso-vagas" id="reg-lotado" role="status"></p>
+              </div>
+            </form>
+            <div class="area-mensagem" id="registro-mensagem" hidden></div>
+
+            <h3 class="numeros-titulo" id="titulo-registros" tabindex="-1">Registros desta aba do navegador</h3>
+            <p class="nota">Os códigos abaixo só aparecem enquanto esta aba do navegador estiver aberta. Anote o código ou informe ao responsável.</p>
+            <div id="registros"></div>
+
+            <form id="form-saida" class="formulario espaco-acima" novalidate>
+              <div class="linha-campos">
+                <div class="campo">
+                  <label for="saida-codigo">Registrar saída por código</label>
+                  <input id="saida-codigo" name="codigo" type="text" autocomplete="off" spellcheck="false"
+                         required aria-describedby="saida-codigo-erro">
+                </div>
+                <button type="submit" class="botao botao--contorno" id="saida-botao">Registrar saída</button>
+              </div>
+              <p class="campo__erro" id="saida-codigo-erro"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <!-- Aba: Reservas -->
+      <div class="painel-grade" id="reservas" role="tabpanel" aria-labelledby="aba-reservas" tabindex="0" hidden>
+        <section class="painel-bloco" aria-labelledby="titulo-res-dia">
+          <div class="titulo-icone">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <h2 id="titulo-res-dia">Reservas por data</h2>
+          </div>
+          <form id="form-res-dia" novalidate>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="res-dia">Data</label>
+                <input id="res-dia" name="data" type="date" required>
+              </div>
+            </div>
+          </form>
+          <div id="agendamentos" class="espaco-acima">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+        </section>
+
+        <section class="painel-bloco" aria-labelledby="titulo-todas">
+          <div class="titulo-icone">
+            <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+            <h2 id="titulo-todas" tabindex="-1">Todas as reservas</h2>
+          </div>
+          <div id="todas">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+          <nav class="paginacao" id="todas-paginacao" aria-label="Páginas de reservas" hidden></nav>
+        </section>
+      </div>
+
+      <!-- Aba: Visitantes -->
+      <div class="painel-grade" id="visitantes" role="tabpanel" aria-labelledby="aba-visitantes" tabindex="0" hidden>
+        <section class="painel-bloco" aria-labelledby="titulo-visitantes">
+          <div class="titulo-icone">
+            <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.1c2.6.3 4.3 2.5 4.3 5.4"/></svg></span>
+            <h2 id="titulo-visitantes" tabindex="-1">Visitantes cadastrados</h2>
+          </div>
+          <form id="form-vis-filtro" class="formulario" role="search" novalidate>
+            <div class="campo">
+              <label for="vis-filtro">Filtrar por nome ou e-mail</label>
+              <input id="vis-filtro" name="filtro" type="search" autocomplete="off" spellcheck="false"
+                     aria-describedby="vis-filtro-dica">
+              <p class="campo__dica" id="vis-filtro-dica">O filtro vale só para os visitantes desta página (10 por vez). Para procurar nos outros, troque de página.</p>
+            </div>
+          </form>
+          <p class="nota" id="vis-contagem" role="status"></p>
+          <div id="vis-lista">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+          <nav class="paginacao" id="vis-paginacao" aria-label="Páginas de visitantes" hidden></nav>
+        </section>
+      </div>
+
+      <!-- Aba: Números -->
+      <div class="painel-grade" id="numeros" role="tabpanel" aria-labelledby="aba-numeros" tabindex="0" hidden>
+        <section class="painel-bloco" aria-labelledby="titulo-numeros">
+          <div class="titulo-icone">
+            <span class="icone icone--ocre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></svg></span>
+            <h2 id="titulo-numeros">Números</h2>
+          </div>
+
+          <h3 class="numeros-titulo">Hoje</h3>
+          <div id="numeros-hoje" aria-describedby="ajuda-hoje">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+          <p class="nota" id="ajuda-hoje">Vem do tráfego de hoje registrado no sistema (/estatisticas/trafego/hoje). Não é a ocupação ao vivo: essa fica na aba Atendimento.</p>
+
+          <form id="form-dia" class="espaco-acima" novalidate>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="dia">Ver outro dia</label>
+                <input id="dia" name="data" type="date" required>
+              </div>
+            </div>
+          </form>
+
+          <h3 class="numeros-titulo" id="titulo-dia">Dia escolhido</h3>
+          <div id="numeros-dia" aria-describedby="ajuda-dia">
+            <p class="carregando" role="status">Carregando…</p>
+          </div>
+          <p class="nota" id="ajuda-dia">Vem das reservas da data escolhida (/estatisticas/data/{data}), sobre o limite de 50 pessoas por dia de visita.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Leitor de QR code (fora das abas, para abrir de qualquer estado) -->
+    <dialog class="dialogo dialogo--leitor" id="qr-dialogo" aria-labelledby="qr-titulo">
+      <h2 id="qr-titulo">Ler QR code da reserva</h2>
+      <div class="leitor">
+        <video class="leitor__video" id="qr-video" muted playsinline autoplay aria-hidden="true"></video>
+        <div class="leitor__moldura" aria-hidden="true"></div>
+      </div>
+      <p class="nota leitor__estado" id="qr-estado" role="status">Aponte a câmera para o QR code da reserva.</p>
+      <div class="dialogo__acoes">
+        <button type="button" class="botao" id="qr-fechar">Fechar</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

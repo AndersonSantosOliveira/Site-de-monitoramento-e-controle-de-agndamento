@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disponibilidade · Lagoa do Coroatá</title>
+  <meta name="description" content="Veja quantas vagas ainda há para reservar uma visita à Lagoa do Coroatá em cada dia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/disponibilidade.js"></script>
+</head>
+<body>
+  <main id="conteudo" tabindex="-1">
+    <div class="pagina-topo">
+      <div class="container pagina-cabeca">
+        <span class="icone icone--agua icone--grande" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <div>
+          <p class="sobretitulo">Planeje a visita</p>
+          <h1>Disponibilidade</h1>
+          <p class="pagina-cabeca__intro">Veja quantas vagas ainda há para reservar em cada dia. As reservas têm limite de 50 pessoas por dia de visita.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container painel-grade conteudo-pagina">
+      <section class="painel-bloco" aria-labelledby="titulo-consulta">
+        <div class="titulo-icone">
+          <span class="icone icone--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+          <h2 id="titulo-consulta">Consultar uma data</h2>
+        </div>
+        <form id="form-consulta" class="formulario" novalidate>
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="disp-data">Dia da visita</label>
+              <input id="disp-data" name="data" type="date" required aria-describedby="disp-data-erro">
+            </div>
+            <button type="submit" class="botao" id="disp-botao">Consultar</button>
+          </div>
+          <p class="campo__erro" id="disp-data-erro"></p>
+        </form>
+        <div class="area-mensagem" id="disp-mensagem" hidden></div>
+        <div id="disp-resultado" class="espaco-acima"></div>
+      </section>
+
+      <section class="painel-bloco" aria-labelledby="titulo-proximos">
+        <div class="titulo-icone">
+          <span class="icone icone--agua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+          <h2 id="titulo-proximos" tabindex="-1">Próximos 30 dias</h2>
+        </div>
+        <p class="nota">Escolha um dia da lista para ver os detalhes acima.</p>
+        <div class="acoes">
+          <button type="button" class="botao botao--pequeno botao--contorno" id="prox-atualizar">Atualizar</button>
+          <p class="nota" id="prox-estado" role="status"></p>
+        </div>
+        <p class="mensagem mensagem--erro espaco-acima" id="prox-erro" role="alert" hidden></p>
+        <div id="prox-lista" class="espaco-acima">
+          <p class="carregando" role="status">Carregando…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
