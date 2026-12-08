@@ -3,16 +3,16 @@ spring:
     name: turismo
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/turismo
-    username: postgres
-    password: 123456
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/turismo}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123456}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-    show-sql: true
+    show-sql: ${SHOW_SQL:true}
     properties:
       hibernate:
         format_sql: true
@@ -25,11 +25,11 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: lagoacoroata@gmail.com
+    username: ${MAIL_USERNAME:lagoacoroata@gmail.com}
     password: ${MAIL_PASSWORD}
     properties:
       mail:
-        debug: true
+        debug: ${MAIL_DEBUG:true}
         smtp:
           auth: true
           starttls:
@@ -37,3 +37,11 @@ spring:
           connectiontimeout: 5000
           timeout: 5000
           writetimeout: 5000
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET}
+    admin:
+      email: ${ADMIN_EMAIL:}
+      senha: ${ADMIN_SENHA:}
