@@ -1,5 +1,6 @@
 package com.tcc.lagoadecoroata.turismo.infostructturista.entity;
 
+import com.tcc.lagoadecoroata.turismo.detailsecurity.model.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,7 +17,10 @@ public class Visitante {
     private Long id;
     private String nome;
     private String email;
-    private String senha;
     private String telefone;
+    @OneToOne
+    @JoinColumn(name = "usuario_id", nullable = false, unique = true)
+    private Usuario usuario;
+
 
 }

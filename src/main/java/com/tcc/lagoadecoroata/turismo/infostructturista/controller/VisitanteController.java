@@ -1,10 +1,11 @@
 package com.tcc.lagoadecoroata.turismo.infostructturista.controller;
 
+import com.tcc.lagoadecoroata.turismo.detailsecurity.dto.CadastroDeTuristaDto;
 import com.tcc.lagoadecoroata.turismo.infostructturista.dto.VisitanteAtulizacaoRequesteDto;
-import com.tcc.lagoadecoroata.turismo.infostructturista.dto.VisitanteRequesteDto;
 import com.tcc.lagoadecoroata.turismo.infostructturista.dto.VisitanteResponse;
 import com.tcc.lagoadecoroata.turismo.infostructturista.entity.Visitante;
 import com.tcc.lagoadecoroata.turismo.infostructturista.service.VisitanteService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,26 +18,25 @@ import org.springframework.web.util.UriComponentsBuilder;
 @RequestMapping(path = "/visitantes")
 public class VisitanteController {
 
-    private final VisitanteService visitanteService;
+    private  final VisitanteService visitanteService;
+
 
     public VisitanteController(VisitanteService visitanteService) {
         this.visitanteService = visitanteService;
-    }
 
+    }
     @PostMapping
-    public ResponseEntity<VisitanteResponse> criarVizitante(
-            @RequestBody @Valid VisitanteRequesteDto visitanteRequesteDto,
+    public ResponseEntity<VisitanteResponse> criarVizitante(@RequestBody @Valid CadastroDeTuristaDto dto,
             UriComponentsBuilder uriBuilder) {
 
-        Visitante visitante = visitanteService.salvarCadastroVisitante(visitanteRequesteDto);
+        Visitante visitante = visitanteService.salvarVisitante(dto);
         var uri = uriBuilder.path("/visitantes/{id}")
-                .buildAndExpand(visitante.getId())
-                .toUri();
-
+                .buildAndExpand(visitante.getId()).toUri();
         return ResponseEntity.created(uri).body(new VisitanteResponse(visitante));
     }
 
     //Metodo de atualizacao de visitantes
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR','COLABORADOR') or @acessoService.donoDoVisitante(#id)")
     @PutMapping("/{id}")
     public ResponseEntity<VisitanteResponse> atulizarVizitante(
             @PathVariable Long id,
@@ -60,6 +60,7 @@ public class VisitanteController {
     }
 
     //Metodo de requisição para buscar dados de um visitante específico
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR','COLABORADOR') or @acessoService.donoDoVisitante(#id)")
     @GetMapping("/{id}")
     public ResponseEntity<VisitanteResponse> buscarInformacoesId(@PathVariable Long id) {
 
@@ -70,6 +71,7 @@ public class VisitanteController {
     }
 
     //Metodo de requisição para excluir um visitante
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR','COLABORADOR') or @acessoService.donoDoVisitante(#id)")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> exclusaoVisitante(@PathVariable Long id) {
 

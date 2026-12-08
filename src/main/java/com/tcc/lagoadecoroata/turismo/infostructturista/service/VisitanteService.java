@@ -1,7 +1,11 @@
 package com.tcc.lagoadecoroata.turismo.infostructturista.service;
 
+import com.tcc.lagoadecoroata.turismo.detailsecurity.dto.CadastroDeTuristaDto;
+import com.tcc.lagoadecoroata.turismo.detailsecurity.model.Usuario;
+import com.tcc.lagoadecoroata.turismo.detailsecurity.repository.UsuarioRepository;
+import com.tcc.lagoadecoroata.turismo.detailsecurity.service.RegistrarUsuarioService;
+import com.tcc.lagoadecoroata.turismo.infostructagendamento.repository.AgendamentoRepository;
 import com.tcc.lagoadecoroata.turismo.infostructturista.dto.VisitanteAtulizacaoRequesteDto;
-import com.tcc.lagoadecoroata.turismo.infostructturista.dto.VisitanteRequesteDto;
 import com.tcc.lagoadecoroata.turismo.infostructturista.entity.Visitante;
 import com.tcc.lagoadecoroata.turismo.infostructturista.reppository.VisitanteRepository;
 import jakarta.transaction.Transactional;
@@ -13,42 +17,27 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class VisitanteService {
-    private final VisitanteRepository visistanteRepository;
+    private final VisitanteRepository visitanteRepository;
+    private final RegistrarUsuarioService registrarUsuarioService;
+    private final UsuarioRepository usuarioRepository;
+    private final AgendamentoRepository agendamentoRepository;
 
-    public VisitanteService(VisitanteRepository visistanteRepository) {
-        this.visistanteRepository = visistanteRepository;
+
+    public VisitanteService(VisitanteRepository visitanteRepository, RegistrarUsuarioService registrarUsuarioService, UsuarioRepository usuarioRepository, AgendamentoRepository agendamentoRepository) {
+        this.visitanteRepository = visitanteRepository;
+        this.registrarUsuarioService = registrarUsuarioService;
+        this.usuarioRepository = usuarioRepository;
+        this.agendamentoRepository = agendamentoRepository;
     }
-
-    //Metodo de cadastro de informações do usúario
-    @Transactional
-    public Visitante salvarCadastroVisitante(VisitanteRequesteDto visitanteRequeste) {
-
-        if (visistanteRepository.existsByEmail(visitanteRequeste.email())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "E-mail já cadastrado.");
-        }
-
-        if (visistanteRepository.existsByTelefone(visitanteRequeste.telefone())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Telefone já cadastrado.");
-        }
-
-        Visitante visitante = new Visitante();
-        visitante.setNome(visitanteRequeste.nome());
-        visitante.setEmail(visitanteRequeste.email());
-        visitante.setSenha(visitanteRequeste.senha());
-        visitante.setTelefone(visitanteRequeste.telefone());
-
-        return visistanteRepository.save(visitante);
+    public Visitante salvarVisitante(CadastroDeTuristaDto cadastroDeTuristaDto){
+        return registrarUsuarioService.registrarCliente(cadastroDeTuristaDto);
     }
 
     //Metodo de atualização de informações do visitante
     @Transactional
     public Visitante dadosAtualizacaoVIsitante(Long id, VisitanteAtulizacaoRequesteDto visitanteRequeste) {
 
-        Visitante visitante = visistanteRepository.findById(id)
+        Visitante visitante = visitanteRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Visitante não encontrado."));
@@ -56,31 +45,37 @@ public class VisitanteService {
         if (visitanteRequeste.nome() != null) {
             visitante.setNome(visitanteRequeste.nome());
         }
-
-        if (visitanteRequeste.senha() != null) {
-            visitante.setSenha(visitanteRequeste.senha());
-        }
-
-        return visistanteRepository.save(visitante);
+        return visitanteRepository.save(visitante);
     }
 
     //Metodo de listagem de visitantes
     public Page<Visitante> listarVisitante(Pageable pageable) {
-        return visistanteRepository.findAll(pageable);
+        return visitanteRepository.findAll(pageable);
     }
 
     public Visitante vericarVisitanteId(Long id) {
-        return visistanteRepository.findById(id).
+        return visitanteRepository.findById(id).
                 orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Visitante não encontrado"));
     }
 
     //Metodo de exclusao de cadastro de visitante
     @Transactional
     public void deletarCadastosVisitantante(Long id) {
-        if (!visistanteRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Visitante não encontrado");
+        Visitante visitante = visitanteRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Visitante não encontrado."));
+
+        if (agendamentoRepository.existsByVisitanteId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Não é possível excluir um visitante que possui agendamentos vinculados."
+            );
         }
-        visistanteRepository.deleteById(id);
+
+        Usuario usuario = visitante.getUsuario();
+
+        visitanteRepository.delete(visitante);
+        usuarioRepository.delete(usuario);
     }
 
 }
